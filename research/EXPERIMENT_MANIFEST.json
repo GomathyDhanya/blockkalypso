@@ -469,8 +469,12 @@
       ]
      }
     ],
-    "status": "running",
-    "note": "Added 2026-12-01: 3-stage filter -> join -> map, E4's data, prompts and arms with the last filter swapped for the existing map prompt (research/baseline/workloads.py r3pipe_fjm_s*). Arms fixed before the run; lambda checked, not refit."
+    "status": "executed",
+    "note": "Added 2026-12-01: 3-stage filter -> join -> map, E4's data, prompts and arms with the last filter swapped for the existing map prompt (research/baseline/workloads.py r3pipe_fjm_s*). Arms fixed before the run; lambda checked, not refit. lambda check: research/baseline/results/lambda_check/ (BASELINE_RESULTS §5b).",
+    "launched_commit": "4d03f80",
+    "results_commit": "8027fca",
+    "modal_app": "ap-F7KEgDTCEJjpM0DXFmMyHv",
+    "l40s_minutes": 7.8
    },
    {
     "id": "E5-3stage-fjm-s50",
@@ -489,8 +493,12 @@
       ]
      }
     ],
-    "status": "running",
-    "note": "Added 2026-12-01: 3-stage filter -> join -> map, E4's data, prompts and arms with the last filter swapped for the existing map prompt (research/baseline/workloads.py r3pipe_fjm_s*). Arms fixed before the run; lambda checked, not refit."
+    "status": "executed",
+    "note": "Added 2026-12-01: 3-stage filter -> join -> map, E4's data, prompts and arms with the last filter swapped for the existing map prompt (research/baseline/workloads.py r3pipe_fjm_s*). Arms fixed before the run; lambda checked, not refit. lambda check: research/baseline/results/lambda_check/ (BASELINE_RESULTS §5b).",
+    "launched_commit": "4d03f80",
+    "results_commit": "8027fca",
+    "modal_app": "ap-F7KEgDTCEJjpM0DXFmMyHv",
+    "l40s_minutes": 11.3
    },
    {
     "id": "E5-3stage-fjm-s80",
@@ -509,8 +517,12 @@
       ]
      }
     ],
-    "status": "running",
-    "note": "Added 2026-12-01: 3-stage filter -> join -> map, E4's data, prompts and arms with the last filter swapped for the existing map prompt (research/baseline/workloads.py r3pipe_fjm_s*). Arms fixed before the run; lambda checked, not refit."
+    "status": "executed",
+    "note": "Added 2026-12-01: 3-stage filter -> join -> map, E4's data, prompts and arms with the last filter swapped for the existing map prompt (research/baseline/workloads.py r3pipe_fjm_s*). Arms fixed before the run; lambda checked, not refit. lambda check: research/baseline/results/lambda_check/ (BASELINE_RESULTS §5b).",
+    "launched_commit": "4d03f80",
+    "results_commit": "8027fca",
+    "modal_app": "ap-F7KEgDTCEJjpM0DXFmMyHv",
+    "l40s_minutes": 16.4
    }
   ],
   "container_minutes_l40s": 150.8,

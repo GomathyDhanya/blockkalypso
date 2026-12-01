@@ -12,7 +12,7 @@ Protocol: BASELINE_METHODOLOGY.md. Hypotheses: RESEARCH_HYPOTHESES.md.
 torch 2.13.0+cu130, driver 620.70.06, Python 3.12.3,
 Qwen/Qwen2.5-7B-Instruct revision `a09a35458c70`, bf16. 1 warm-up + 5
 repeats per arm, arms interleaved, prefix cache reset before every trial.
-**82.3 container-minutes of L40S for the first 10 experiments, plus 38.5 for the E3 rerun and 30.0 for the 3-stage runs (E4, 2026-12-01; 150.8 in total)** (plus image build and model load
+**82.3 container-minutes of L40S for the first 10 experiments, plus 38.5 for the E3 rerun, 30.0 for the 3-stage runs (E4, 2026-12-01) and 35.5 for the filter → join → map runs (E5, 2026-12-01); 186.3 in total** (plus image build and model load
 before each container's start time). Raw data:
 `research/baseline/results/gpu/research-session1/` (traces gzipped).
 
@@ -202,6 +202,68 @@ repeats. Full tables: `gpu_analysis/summary.md`.)
 5. s50 and s80 ran in separate containers whose runs overlapped by ~3.5 min;
    each env.json shows one L40S with no other processes, so they did not
    share a GPU. Compare arms within one selectivity, not across.
+
+## 5b. Three-stage filter → join → map (E5, added 2026-12-01)
+
+Same as E4 except for the last stage: E4's last filter is replaced by the
+existing map prompt ("main reason in one sentence",
+`MOVIE_REASON_INSTRUCTION`), so the map runs on every pair the join keeps.
+Same data, filter and join prompts, arms, image, model revision, server
+settings and protocol as E4 (1 warm-up + 5 repeats, cache reset per trial,
+tracing on). Launched from `4d03f80` (clean tree); 35.5 L40S minutes.
+Workload: `r3pipe_fjm_s*` (research/baseline/workloads.py). The gold pairs
+are E4's (357 / 816 / 1,292). The map's text has no labels, so F1 here
+scores only which pairs reach the output.
+
+| arm (filter, join, map) | 20% | 50% | 80% | F1 | pairs out |
+|---|---|---|---|---|---|
+| per-tuple | 6.30 s | 11.38 s | 19.67 s | 0.02-0.03 | 5 / 11 / 21 |
+| pipe:4,1,1 | 0.66x ✗ | 0.74x ✗ | 0.86x ✗ | 0.02-0.03 | 5 / 9 / 19 |
+| pipe:1,4,1 | 0.73x ✗ | 0.79x ✗ | 0.84x ✗ | 0.48-0.56 | 187 / 369 / 683 |
+| pipe:1,1,4 | 0.70x ✗ | 0.84x ✗ | 0.90x ✗ | 0.02-0.03 | 5 / 11 / 21 |
+| pipe:1,4,4 | 0.60x ✗ | 0.72x ✗ | 0.80x ✗ | 0.48-0.56 | 187 / 369 / 685 |
+| pipe:4,4,4 | 0.46x ✗ | 0.59x ✗ | 0.74x ✗ | 0.61-0.64 | 277 / 460 / 775 |
+
+(Speedup is against per-tuple, median of 5 repeats. ✗ means slower in all 5
+paired repeats. Full tables: `gpu_analysis/summary.md`.)
+
+**Takeaway.**
+- **No plan beats per-tuple at any selectivity, unlike E4.** E4's
+  pipe:1,4,4 was 1.10x at 50% and 1.15x at 80%.
+- **The reason is the join.** As in E4, the per-tuple join keeps only about
+  1% of pairs, so its map runs on 5-21 pairs. Every blocked-join plan sends
+  the map 187-775 pairs. Each map call generates a full sentence, so that
+  extra downstream work costs more time than blocking the join saves.
+- **Blocking the map makes things worse.** pipe:1,4,4 is slower than
+  pipe:1,4,1 at every selectivity, which matches E2-map (map blocks do not
+  help).
+- **Latency is again not like for like across arms**, and per-tuple is
+  again a poor quality reference on this join.
+- Peak KV ≤ 20%, 0 preemptions. At 80%, KV admission rejected 706 launches
+  (551 join, 155 map); all 36 queries completed.
+
+**λ check (composition, not refit).**
+- **Method:** each arm is predicted as 0.98 · Σ L_i. Each stage's L_i uses
+  the committed costmodel.json constants and the run's own measurements:
+  stage input rows, block size, calls including map reruns (from the
+  trace), and token lengths (`tokens.json`). Script:
+  `research/baseline/analysis/lambda_check.py`; output in
+  `results/lambda_check/`. Measured call counts match the model's
+  ceil(n/k) at every blocked stage.
+- **Result:** MAPE is **5.4% over E5's 18 arms** (4.1-6.6% per
+  selectivity, max +14.9%). The same check on E4 gives 4.5% (max 11.0%),
+  so λ = 0.98 carries over to the second 3-stage order.
+- **Where the largest errors are:**
+  - pipe:1,1,4 is over-predicted by +8% to +15%. That arm runs a blocked
+    map over only 5-21 pairs.
+  - pipe:1,4,1 is over-predicted by +6% to +12%. That arm runs a
+    per-tuple map that re-runs 43-94 cut-off answers.
+
+**Eval change needed for this shape.** `arms.parse_query_response` and
+`report.universe` used to key results by (left, right) pair only when the
+last operator was a join. They now do so whenever any stage is a join, so
+a pipeline ending in a map is scored over pairs. Earlier workloads are
+unaffected, and a test covers the change.
 
 ## 6. Telemetry overhead (H5)
 

@@ -18355,5 +18355,4227 @@
     "preemptions_total": 0.0
    }
   }
+ },
+ {
+  "id": "E5-3stage-fjm-s20",
+  "status": {
+   "id": "E5-3stage-fjm-s20",
+   "git_sha": "4d03f808d3596492b53560bc91172f3ac93e6d95",
+   "git_dirty": false,
+   "started": "2026-12-01T21:16:43+0000",
+   "parts": {
+    "r3pipe_fjm_s20:on": "done"
+   },
+   "finished": "2026-12-01T21:24:33+0000"
+  },
+  "env": {
+   "vllm": "0.29.0",
+   "torch": "2.13.0+cu130",
+   "transformers": "5.16.1",
+   "tokenizers": "0.23.2",
+   "numpy": "2.2.6",
+   "httpx": "0.28.1",
+   "huggingface-hub": null,
+   "torch_cuda": "13.0",
+   "cudnn": 92000,
+   "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+   "nvidia_smi": "NVIDIA L40S, 46068 MiB, 620.70.06",
+   "nvidia_smi_processes": "",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "server": {
+    "max_num_seqs": 256,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 32768,
+    "prefix_caching": true,
+    "dtype": "auto (model config: bfloat16)",
+    "gpu": "L40S"
+   },
+   "seeds": {
+    "VLLMExecutor.DEFAULT_SAMPLING.seed": 42,
+    "workload SELECTIVITY_SEED": 0,
+    "temperature": 0.0
+   },
+   "kv_cache_log": "(EngineCore pid=49) INFO 12-01 21:17:39 [core.py:123] Initializing a V1 LLM engine (v0.29.0) with config: model='Qwen/Qwen2.5-7B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-7B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-7B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_compute_ple_ngram_ids', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')\n(EngineCore pid=49) INFO 12-01 21:17:54 [utils.py:306] Using LBNHC KV cache layout.\n(EngineCore pid=49) INFO 12-01 21:18:18 [gpu_worker.py:625] Available KV cache memory: 23.87 GiB\n(EngineCore pid=49) INFO 12-01 21:18:18 [gpu_worker.py:640] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9109 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9291. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.\n(EngineCore pid=49) INFO 12-01 21:18:18 [kv_cache_utils.py:2032] GPU KV cache size: 446,960 tokens, Maximum concurrency for 32,768 tokens per request: 13.64x\n(EngineCore pid=49) INFO 12-01 21:18:24 [gpu_worker.py:860] Free memory on device (44.02/44.44 GiB) on startup. Desired GPU memory utilization is (0.92, 40.89 GiB). Actual usage is 15.57 GiB for consumed memory (weights + non-torch), 1.44 GiB for peak activation, and 0.24 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25216137278` (23.48 GiB) to fit into requested memory, or `--kv-cache-memory=28578393600` (26.62 GiB) to fully utilize gpu memory. Current kv cache memory in use is 23.87 GiB.\n(EngineCore pid=49) INFO 12-01 21:18:28 [core.py:361] init engine (profile, create kv cache, warmup model) took 34.26 s (compilation: 17.26 s)"
+  },
+  "plan": {
+   "id": "E5-3stage-fjm-s20",
+   "parts": [
+    {
+     "name": "r3pipe_fjm_s20",
+     "workload": "r3pipe_fjm_s20",
+     "n": 0,
+     "arms": [
+      "kalypso_per_tuple",
+      "kalypso_pipe:4,1,1",
+      "kalypso_pipe:1,4,1",
+      "kalypso_pipe:1,1,4",
+      "kalypso_pipe:1,4,4",
+      "kalypso_pipe:4,4,4"
+     ]
+    }
+   ]
+  },
+  "parts": {
+   "r3pipe_fjm_s20": {
+    "on": {
+     "meta": {
+      "workload": "r3pipe_fjm_s20",
+      "rows": 100,
+      "right_rows": 32,
+      "kind": "map",
+      "arms": [
+       "kalypso_per_tuple",
+       "kalypso_pipe:4,1,1",
+       "kalypso_pipe:1,4,1",
+       "kalypso_pipe:1,1,4",
+       "kalypso_pipe:1,4,4",
+       "kalypso_pipe:4,4,4"
+      ],
+      "warmup": 1,
+      "repeats": 5,
+      "git_sha": null,
+      "git_dirty": false
+     },
+     "arms": {
+      "kalypso_per_tuple": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 6.296,
+        "min": 6.163,
+        "max": 6.333,
+        "n": 5
+       },
+       "latency_ci95": [
+        6.163,
+        6.333
+       ],
+       "latency_by_repeat": {
+        "1": 6.163,
+        "2": 6.21,
+        "3": 6.296,
+        "4": 6.326,
+        "5": 6.333
+       },
+       "llm_requests": {
+        "median": 521,
+        "min": 521,
+        "max": 521,
+        "n": 5
+       },
+       "fallback_calls": null,
+       "prompt_tokens": {
+        "median": 113479,
+        "min": 113479,
+        "max": 113479,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 1271,
+        "min": 1271,
+        "max": 1278,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.4042,
+        "min": 0.4042,
+        "max": 0.4042,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 0.99,
+        "min": 0.99,
+        "max": 0.99,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 364,
+        "min": 364,
+        "max": 364,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 36,
+        "min": 35,
+        "max": 36,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 5,
+        "min": 5,
+        "max": 5,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0015625,
+        "min": 0.0015625,
+        "max": 0.0015625,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.022099447513812157,
+        "min": 0.022099447513812157,
+        "max": 0.022099447513812157,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8,
+        "min": 0.8,
+        "max": 0.8,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.011204481792717087,
+        "min": 0.011204481792717087,
+        "max": 0.011204481792717087,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.889375,
+        "min": 0.889375,
+        "max": 0.889375,
+        "n": 5
+       }
+      },
+      "kalypso_pipe:4,1,1": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 9.565,
+        "min": 9.391,
+        "max": 9.708,
+        "n": 5
+       },
+       "latency_ci95": [
+        9.391,
+        9.708
+       ],
+       "latency_by_repeat": {
+        "1": 9.391,
+        "2": 9.51,
+        "3": 9.598,
+        "4": 9.708,
+        "5": 9.565
+       },
+       "llm_requests": {
+        "median": 702,
+        "min": 702,
+        "max": 704,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 161225,
+        "min": 161225,
+        "max": 161703,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 1880,
+        "min": 1878,
+        "max": 1940,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.405,
+        "min": 0.405,
+        "max": 0.4059,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 1.11,
+        "min": 1.11,
+        "max": 1.11,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 608,
+        "min": 605,
+        "max": 610,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 25,
+        "min": 25,
+        "max": 25,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 5,
+        "min": 5,
+        "max": 7,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0015625,
+        "min": 0.0015625,
+        "max": 0.0021875,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.022099447513812157,
+        "min": 0.022099447513812157,
+        "max": 0.03296703296703296,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8,
+        "min": 0.8,
+        "max": 0.8571428571428571,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.011204481792717087,
+        "min": 0.011204481792717087,
+        "max": 0.01680672268907563,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.889375,
+        "min": 0.889375,
+        "max": 0.89,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.6559699937486976,
+        "min": 0.6516275236918005,
+        "max": 0.6621014113957137,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,4,1": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 8.604,
+        "min": 8.489,
+        "max": 8.684,
+        "n": 5
+       },
+       "latency_ci95": [
+        8.489,
+        8.684
+       ],
+       "latency_by_repeat": {
+        "1": 8.489,
+        "2": 8.51,
+        "3": 8.63,
+        "4": 8.684,
+        "5": 8.604
+       },
+       "llm_requests": {
+        "median": 451,
+        "min": 447,
+        "max": 457,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 113747,
+        "min": 113017,
+        "max": 115048,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 7400,
+        "min": 7337,
+        "max": 7534,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.3801,
+        "min": 0.3762,
+        "max": 0.3865,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 7.06,
+        "min": 7.06,
+        "max": 7.07,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 78,
+        "min": 78,
+        "max": 78,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 164,
+        "min": 163,
+        "max": 179,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 60,
+        "min": 56,
+        "max": 66,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 187,
+        "min": 187,
+        "max": 188,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0584375,
+        "min": 0.0584375,
+        "max": 0.05875,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.4779411764705883,
+        "min": 0.4779411764705883,
+        "max": 0.4807339449541284,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.6951871657754011,
+        "min": 0.6951871657754011,
+        "max": 0.6968085106382979,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.3641456582633053,
+        "min": 0.3641456582633053,
+        "max": 0.36694677871148457,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.91125,
+        "min": 0.91125,
+        "max": 0.9115625,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.7295480880648899,
+        "min": 0.7259983508069265,
+        "max": 0.7360529986052999,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,1,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 9.035,
+        "min": 8.427,
+        "max": 9.058,
+        "n": 5
+       },
+       "latency_ci95": [
+        8.427,
+        9.058
+       ],
+       "latency_by_repeat": {
+        "1": 8.862,
+        "2": 8.427,
+        "3": 9.035,
+        "4": 9.058,
+        "5": 9.045
+       },
+       "llm_requests": {
+        "median": 518,
+        "min": 518,
+        "max": 518,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 113072,
+        "min": 113072,
+        "max": 113072,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 1323,
+        "min": 1298,
+        "max": 1323,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.3999,
+        "min": 0.3999,
+        "max": 0.3999,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 0.99,
+        "min": 0.99,
+        "max": 0.99,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 366,
+        "min": 364,
+        "max": 366,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 36,
+        "min": 36,
+        "max": 36,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 5,
+        "min": 5,
+        "max": 5,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0015625,
+        "min": 0.0015625,
+        "max": 0.0015625,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.022099447513812157,
+        "min": 0.022099447513812157,
+        "max": 0.022099447513812157,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8,
+        "min": 0.8,
+        "max": 0.8,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.011204481792717087,
+        "min": 0.011204481792717087,
+        "max": 0.011204481792717087,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.889375,
+        "min": 0.889375,
+        "max": 0.889375,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.6983881651578714,
+        "min": 0.6954412096592191,
+        "max": 0.7369170523317907,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,4,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 10.498,
+        "min": 10.123,
+        "max": 10.948,
+        "n": 5
+       },
+       "latency_ci95": [
+        10.123,
+        10.948
+       ],
+       "latency_by_repeat": {
+        "1": 10.948,
+        "2": 10.123,
+        "3": 10.498,
+        "4": 10.691,
+        "5": 10.143
+       },
+       "llm_requests": {
+        "median": 251,
+        "min": 251,
+        "max": 252,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 81829,
+        "min": 81829,
+        "max": 82029,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 8491,
+        "min": 8264,
+        "max": 8787,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.2125,
+        "min": 0.2121,
+        "max": 0.2134,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 7.07,
+        "min": 7.04,
+        "max": 7.07,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 78,
+        "min": 78,
+        "max": 78,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 89,
+        "min": 87,
+        "max": 90,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 187,
+        "min": 187,
+        "max": 188,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0584375,
+        "min": 0.0584375,
+        "max": 0.05875,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.4779411764705883,
+        "min": 0.4779411764705883,
+        "max": 0.4807339449541284,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.6951871657754011,
+        "min": 0.6951871657754011,
+        "max": 0.6968085106382979,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.3641456582633053,
+        "min": 0.3641456582633053,
+        "max": 0.36694677871148457,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.91125,
+        "min": 0.91125,
+        "max": 0.9115625,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.5997332825300058,
+        "min": 0.5629338691998538,
+        "max": 0.624371487725525,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:4,4,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 13.775,
+        "min": 13.21,
+        "max": 14.033,
+        "n": 5
+       },
+       "latency_ci95": [
+        13.21,
+        14.033
+       ],
+       "latency_by_repeat": {
+        "1": 13.21,
+        "2": 13.931,
+        "3": 14.033,
+        "4": 13.542,
+        "5": 13.775
+       },
+       "llm_requests": {
+        "median": 264,
+        "min": 263,
+        "max": 267,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 108372,
+        "min": 108092,
+        "max": 108957,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 13051,
+        "min": 12867,
+        "max": 13204,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.1911,
+        "min": 0.1902,
+        "max": 0.1924,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 7.35,
+        "min": 7.29,
+        "max": 7.4,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 143,
+        "min": 141,
+        "max": 154,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 91,
+        "min": 91,
+        "max": 92,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 277,
+        "min": 277,
+        "max": 282,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0865625,
+        "min": 0.0865625,
+        "max": 0.088125,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.637223974763407,
+        "min": 0.6353677621283255,
+        "max": 0.637223974763407,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.7292418772563177,
+        "min": 0.7198581560283688,
+        "max": 0.7292418772563177,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.5658263305322129,
+        "min": 0.5658263305322129,
+        "max": 0.5686274509803921,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.928125,
+        "min": 0.9271875,
+        "max": 0.928125,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.45974591651542646,
+        "min": 0.44576843011987655,
+        "max": 0.4671392704179589,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      }
+     }
+    }
+   }
+  },
+  "traces": {
+   "trace-on": {
+    "queries": 36,
+    "complete": 36,
+    "counters": {},
+    "stages": {
+     "stage1:k1": {
+      "out_per_in": {
+       "median": 4.16,
+       "min": 4.16,
+       "max": 4.16,
+       "n": 24
+      },
+      "tasks": {
+       "median": 100.0,
+       "min": 100,
+       "max": 100,
+       "n": 24
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "wait_s_p95": {
+       "median": 0.04512257999998326,
+       "min": 0.043299450000006345,
+       "max": 0.047923384000000624,
+       "n": 24
+      },
+      "exec_s_p50": {
+       "median": 0.8751138430000225,
+       "min": 0.8362406789999852,
+       "max": 1.168212364999988,
+       "n": 24
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "prompt_tokens": {
+       "median": 16299.0,
+       "min": 16299,
+       "max": 16299,
+       "n": 24
+      }
+     },
+     "stage2:k1": {
+      "out_per_in": {
+       "median": 0.01201923076923077,
+       "min": 0.00744047619047619,
+       "max": 0.01201923076923077,
+       "n": 18
+      },
+      "tasks": {
+       "median": 416.0,
+       "min": 416,
+       "max": 672,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.0848168464999901,
+       "min": 0.053631956999993236,
+       "max": 0.27851452299998414,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 2.632343438499987,
+       "min": 2.385963149999995,
+       "max": 4.355149046000008,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 97180.0,
+       "min": 95998,
+       "max": 156330,
+       "n": 18
+      }
+     },
+     "stage1:k4": {
+      "out_per_in": {
+       "median": 6.72,
+       "min": 6.72,
+       "max": 6.72,
+       "n": 12
+      },
+      "partial_blocks": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "tasks": {
+       "median": 25.0,
+       "min": 25,
+       "max": 25,
+       "n": 12
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "wait_s_p95": {
+       "median": 0.02966634850000105,
+       "min": 0.02938758999999891,
+       "max": 0.030664144000013493,
+       "n": 12
+      },
+      "exec_s_p50": {
+       "median": 1.053741121999991,
+       "min": 0.7902543870000045,
+       "max": 1.1755172559999778,
+       "n": 12
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "prompt_tokens": {
+       "median": 5373.0,
+       "min": 5373,
+       "max": 5373,
+       "n": 12
+      }
+     },
+     "stage2:k4": {
+      "out_per_in": {
+       "median": 0.4495192307692308,
+       "min": 0.41220238095238093,
+       "max": 0.4519230769230769,
+       "n": 18
+      },
+      "partial_blocks": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "tasks": {
+       "median": 104.0,
+       "min": 104,
+       "max": 168,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.04711873549997847,
+       "min": 0.04528351599998359,
+       "max": 0.17697976900001322,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 3.8597907114999828,
+       "min": 3.597378625999994,
+       "max": 5.197822857999995,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 43732.0,
+       "min": 43732,
+       "max": 70260,
+       "n": 18
+      }
+     },
+     "stage3:k1": {
+      "out_per_in": {
+       "median": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 6
+      },
+      "tasks": {
+       "median": 187.0,
+       "min": 187,
+       "max": 188,
+       "n": 6
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "retries": {
+       "median": 61.5,
+       "min": 56,
+       "max": 66,
+       "n": 6
+      },
+      "wait_s_p95": {
+       "median": 0.008841851499994391,
+       "min": 0.008534807999978966,
+       "max": 0.009255661999986842,
+       "n": 6
+      },
+      "exec_s_p50": {
+       "median": 1.2137973895000158,
+       "min": 1.1785754829999746,
+       "max": 1.216150153000001,
+       "n": 6
+      },
+      "truncated_calls": {
+       "median": 61.5,
+       "min": 56,
+       "max": 66,
+       "n": 6
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "prompt_tokens": {
+       "median": 54204.5,
+       "min": 52986,
+       "max": 55017,
+       "n": 6
+      }
+     },
+     "stage3:k4": {
+      "out_per_in": {
+       "median": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 18
+      },
+      "partial_blocks": {
+       "median": 1.0,
+       "min": 0,
+       "max": 1,
+       "n": 18
+      },
+      "tasks": {
+       "median": 47.0,
+       "min": 2,
+       "max": 71,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.013040120999988858,
+       "min": 0.005332804999966356,
+       "max": 0.016280575000024555,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 4.480187068999982,
+       "min": 0.598627577000002,
+       "max": 6.037787279999975,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 4,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 21837.0,
+       "min": 775,
+       "max": 33324,
+       "n": 18
+      }
+     }
+    },
+    "plan_s": {
+     "median": 0.13326277299999845,
+     "min": 0.09981222700002945,
+     "max": 0.16208079799997677,
+     "n": 36
+    },
+    "by_arm": {
+     "kalypso_per_tuple": {
+      "latency_s_trace": {
+       "median": 6.293022738000047,
+       "min": 6.159699687,
+       "max": 6.329788575999999,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 4.16,
+        "min": 4.16,
+        "max": 4.16,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.01201923076923077,
+        "min": 0.01201923076923077,
+        "max": 0.01201923076923077,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:4,1,1": {
+      "latency_s_trace": {
+       "median": 9.56208540299997,
+       "min": 9.387515430999997,
+       "max": 9.704349702999991,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 6.72,
+        "min": 6.72,
+        "max": 6.72,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.00744047619047619,
+        "min": 0.00744047619047619,
+        "max": 0.010416666666666666,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,4,1": {
+      "latency_s_trace": {
+       "median": 8.588665806999984,
+       "min": 8.472490050000005,
+       "max": 8.668780743000013,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 4.16,
+        "min": 4.16,
+        "max": 4.16,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.4495192307692308,
+        "min": 0.4495192307692308,
+        "max": 0.4519230769230769,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,1,4": {
+      "latency_s_trace": {
+       "median": 9.031469130000005,
+       "min": 8.423713585999963,
+       "max": 9.054927845999998,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 4.16,
+        "min": 4.16,
+        "max": 4.16,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.01201923076923077,
+        "min": 0.01201923076923077,
+        "max": 0.01201923076923077,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,4,4": {
+      "latency_s_trace": {
+       "median": 10.482219061000023,
+       "min": 10.10795029000002,
+       "max": 10.932334742999984,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 4.16,
+        "min": 4.16,
+        "max": 4.16,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.4495192307692308,
+        "min": 0.4495192307692308,
+        "max": 0.4519230769230769,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:4,4,4": {
+      "latency_s_trace": {
+       "median": 13.752781067,
+       "min": 13.189353041999993,
+       "max": 14.012017219999962,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 6.72,
+        "min": 6.72,
+        "max": 6.72,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.41220238095238093,
+        "min": 0.41220238095238093,
+        "max": 0.41964285714285715,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     }
+    },
+    "attribution": "by order (counts match)"
+   }
+  },
+  "vllm_metrics": {
+   "vllm-metrics-on": {
+    "samples": 687,
+    "kv_cache_pct": {
+     "median": 0.9629841769886127,
+     "min": 0.0,
+     "max": 7.628696212500897,
+     "n": 687
+    },
+    "waiting": {
+     "median": 7.0,
+     "min": 0.0,
+     "max": 593.0,
+     "n": 687
+    },
+    "preemptions_total": 0.0
+   }
+  }
+ },
+ {
+  "id": "E5-3stage-fjm-s50",
+  "status": {
+   "id": "E5-3stage-fjm-s50",
+   "git_sha": "4d03f808d3596492b53560bc91172f3ac93e6d95",
+   "git_dirty": false,
+   "started": "2026-12-01T21:16:44+0000",
+   "parts": {
+    "r3pipe_fjm_s50:on": "done"
+   },
+   "finished": "2026-12-01T21:28:04+0000"
+  },
+  "env": {
+   "vllm": "0.29.0",
+   "torch": "2.13.0+cu130",
+   "transformers": "5.16.1",
+   "tokenizers": "0.23.2",
+   "numpy": "2.2.6",
+   "httpx": "0.28.1",
+   "huggingface-hub": null,
+   "torch_cuda": "13.0",
+   "cudnn": 92000,
+   "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+   "nvidia_smi": "NVIDIA L40S, 46068 MiB, 620.70.06",
+   "nvidia_smi_processes": "",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "server": {
+    "max_num_seqs": 256,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 32768,
+    "prefix_caching": true,
+    "dtype": "auto (model config: bfloat16)",
+    "gpu": "L40S"
+   },
+   "seeds": {
+    "VLLMExecutor.DEFAULT_SAMPLING.seed": 42,
+    "workload SELECTIVITY_SEED": 0,
+    "temperature": 0.0
+   },
+   "kv_cache_log": "(EngineCore pid=49) INFO 12-01 21:17:41 [core.py:123] Initializing a V1 LLM engine (v0.29.0) with config: model='Qwen/Qwen2.5-7B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-7B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-7B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_compute_ple_ngram_ids', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')\n(EngineCore pid=49) INFO 12-01 21:17:57 [utils.py:306] Using LBNHC KV cache layout.\n(EngineCore pid=49) INFO 12-01 21:18:20 [gpu_worker.py:625] Available KV cache memory: 23.87 GiB\n(EngineCore pid=49) INFO 12-01 21:18:20 [gpu_worker.py:640] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9109 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9291. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.\n(EngineCore pid=49) INFO 12-01 21:18:20 [kv_cache_utils.py:2032] GPU KV cache size: 446,960 tokens, Maximum concurrency for 32,768 tokens per request: 13.64x\n(EngineCore pid=49) INFO 12-01 21:18:26 [gpu_worker.py:860] Free memory on device (44.01/44.44 GiB) on startup. Desired GPU memory utilization is (0.92, 40.89 GiB). Actual usage is 15.57 GiB for consumed memory (weights + non-torch), 1.44 GiB for peak activation, and 0.24 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25216137278` (23.48 GiB) to fit into requested memory, or `--kv-cache-memory=28572823040` (26.61 GiB) to fully utilize gpu memory. Current kv cache memory in use is 23.87 GiB.\n(EngineCore pid=49) INFO 12-01 21:18:30 [core.py:361] init engine (profile, create kv cache, warmup model) took 32.84 s (compilation: 15.77 s)"
+  },
+  "plan": {
+   "id": "E5-3stage-fjm-s50",
+   "parts": [
+    {
+     "name": "r3pipe_fjm_s50",
+     "workload": "r3pipe_fjm_s50",
+     "n": 0,
+     "arms": [
+      "kalypso_per_tuple",
+      "kalypso_pipe:4,1,1",
+      "kalypso_pipe:1,4,1",
+      "kalypso_pipe:1,1,4",
+      "kalypso_pipe:1,4,4",
+      "kalypso_pipe:4,4,4"
+     ]
+    }
+   ]
+  },
+  "parts": {
+   "r3pipe_fjm_s50": {
+    "on": {
+     "meta": {
+      "workload": "r3pipe_fjm_s50",
+      "rows": 100,
+      "right_rows": 32,
+      "kind": "map",
+      "arms": [
+       "kalypso_per_tuple",
+       "kalypso_pipe:4,1,1",
+       "kalypso_pipe:1,4,1",
+       "kalypso_pipe:1,1,4",
+       "kalypso_pipe:1,4,4",
+       "kalypso_pipe:4,4,4"
+      ],
+      "warmup": 1,
+      "repeats": 5,
+      "git_sha": null,
+      "git_dirty": false
+     },
+     "arms": {
+      "kalypso_per_tuple": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 11.38,
+        "min": 11.311,
+        "max": 11.524,
+        "n": 5
+       },
+       "latency_ci95": [
+        11.311,
+        11.524
+       ],
+       "latency_by_repeat": {
+        "1": 11.38,
+        "2": 11.311,
+        "3": 11.394,
+        "4": 11.524,
+        "5": 11.345
+       },
+       "llm_requests": {
+        "median": 1007,
+        "min": 1007,
+        "max": 1007,
+        "n": 5
+       },
+       "fallback_calls": null,
+       "prompt_tokens": {
+        "median": 223366,
+        "min": 223366,
+        "max": 223366,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 2428,
+        "min": 2414,
+        "max": 2444,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.4051,
+        "min": 0.4051,
+        "max": 0.4051,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 0.97,
+        "min": 0.97,
+        "max": 1.0,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 772,
+        "min": 757,
+        "max": 774,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 34,
+        "min": 34,
+        "max": 36,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 11,
+        "min": 11,
+        "max": 11,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0034375,
+        "min": 0.0034375,
+        "max": 0.0034375,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.02660217654171705,
+        "min": 0.02660217654171705,
+        "max": 0.02660217654171705,
+        "n": 5
+       },
+       "precision": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.013480392156862746,
+        "min": 0.013480392156862746,
+        "max": 0.013480392156862746,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.7484375,
+        "min": 0.7484375,
+        "max": 0.7484375,
+        "n": 5
+       }
+      },
+      "kalypso_pipe:4,1,1": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 15.299,
+        "min": 15.169,
+        "max": 15.368,
+        "n": 5
+       },
+       "latency_ci95": [
+        15.169,
+        15.368
+       ],
+       "latency_by_repeat": {
+        "1": 15.368,
+        "2": 15.227,
+        "3": 15.169,
+        "4": 15.333,
+        "5": 15.299
+       },
+       "llm_requests": {
+        "median": 1186,
+        "min": 1186,
+        "max": 1187,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 270412,
+        "min": 270412,
+        "max": 270648,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 2991,
+        "min": 2963,
+        "max": 3020,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.4016,
+        "min": 0.4016,
+        "max": 0.4018,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 1.12,
+        "min": 1.12,
+        "max": 1.12,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 1045,
+        "min": 1045,
+        "max": 1059,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 25,
+        "min": 25,
+        "max": 25,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 9,
+        "min": 9,
+        "max": 10,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0028125,
+        "min": 0.0028125,
+        "max": 0.003125,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.02181818181818182,
+        "min": 0.02181818181818182,
+        "max": 0.024213075060532687,
+        "n": 5
+       },
+       "precision": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.011029411764705883,
+        "min": 0.011029411764705883,
+        "max": 0.012254901960784314,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.7478125,
+        "min": 0.7478125,
+        "max": 0.748125,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.7428252446312471,
+        "min": 0.7404997397188965,
+        "max": 0.7515815561207853,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,4,1": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 14.468,
+        "min": 14.282,
+        "max": 14.852,
+        "n": 5
+       },
+       "latency_ci95": [
+        14.282,
+        14.852
+       ],
+       "latency_by_repeat": {
+        "1": 14.458,
+        "2": 14.852,
+        "3": 14.829,
+        "4": 14.468,
+        "5": 14.282
+       },
+       "llm_requests": {
+        "median": 736,
+        "min": 727,
+        "max": 752,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 197635,
+        "min": 195613,
+        "max": 200877,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 14114,
+        "min": 13956,
+        "max": 14436,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.3289,
+        "min": 0.3224,
+        "max": 0.3392,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 8.41,
+        "min": 8.28,
+        "max": 8.42,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 204,
+        "min": 201,
+        "max": 208,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 250,
+        "min": 249,
+        "max": 253,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 43,
+        "min": 34,
+        "max": 59,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 369,
+        "min": 369,
+        "max": 369,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.1153125,
+        "min": 0.1153125,
+        "max": 0.1153125,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.509704641350211,
+        "min": 0.509704641350211,
+        "max": 0.509704641350211,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8184281842818428,
+        "min": 0.8184281842818428,
+        "max": 0.8184281842818428,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.3700980392156863,
+        "min": 0.3700980392156863,
+        "max": 0.3700980392156863,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.8184375,
+        "min": 0.8184375,
+        "max": 0.8184375,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.787107483746023,
+        "min": 0.7615809318610288,
+        "max": 0.7965164500967653,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,1,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 13.524,
+        "min": 13.413,
+        "max": 14.166,
+        "n": 5
+       },
+       "latency_ci95": [
+        13.413,
+        14.166
+       ],
+       "latency_by_repeat": {
+        "1": 13.524,
+        "2": 13.413,
+        "3": 13.496,
+        "4": 13.86,
+        "5": 14.166
+       },
+       "llm_requests": {
+        "median": 999,
+        "min": 998,
+        "max": 999,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 222276,
+        "min": 221843,
+        "max": 222276,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 2483,
+        "min": 2360,
+        "max": 2548,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.3997,
+        "min": 0.3997,
+        "max": 0.4002,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 0.97,
+        "min": 0.96,
+        "max": 1.0,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 787,
+        "min": 786,
+        "max": 802,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 34,
+        "min": 34,
+        "max": 36,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 11,
+        "min": 8,
+        "max": 11,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0034375,
+        "min": 0.0025,
+        "max": 0.0034375,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.02660217654171705,
+        "min": 0.01941747572815534,
+        "max": 0.02660217654171705,
+        "n": 5
+       },
+       "precision": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.013480392156862746,
+        "min": 0.00980392156862745,
+        "max": 0.013480392156862746,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.7484375,
+        "min": 0.7475,
+        "max": 0.7484375,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.8414670215912453,
+        "min": 0.800861216998447,
+        "max": 0.8442501481920568,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,4,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 15.88,
+        "min": 15.684,
+        "max": 17.195,
+        "n": 5
+       },
+       "latency_ci95": [
+        15.684,
+        17.195
+       ],
+       "latency_by_repeat": {
+        "1": 15.851,
+        "2": 17.195,
+        "3": 15.684,
+        "4": 15.9,
+        "5": 15.88
+       },
+       "llm_requests": {
+        "median": 418,
+        "min": 417,
+        "max": 422,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 151138,
+        "min": 150922,
+        "max": 152018,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 17014,
+        "min": 16777,
+        "max": 17300,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.2006,
+        "min": 0.2002,
+        "max": 0.2025,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 9.6,
+        "min": 9.55,
+        "max": 9.71,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 195,
+        "min": 193,
+        "max": 197,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 93,
+        "min": 93,
+        "max": 94,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 369,
+        "min": 369,
+        "max": 369,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.1153125,
+        "min": 0.1153125,
+        "max": 0.1153125,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.509704641350211,
+        "min": 0.509704641350211,
+        "max": 0.509704641350211,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8184281842818428,
+        "min": 0.8184281842818428,
+        "max": 0.8184281842818428,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.3700980392156863,
+        "min": 0.3700980392156863,
+        "max": 0.3700980392156863,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.8184375,
+        "min": 0.8184375,
+        "max": 0.8184375,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.7179357769225916,
+        "min": 0.6578075021808665,
+        "max": 0.7264728385615915,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:4,4,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 19.306,
+        "min": 19.13,
+        "max": 19.646,
+        "n": 5
+       },
+       "latency_ci95": [
+        19.13,
+        19.646
+       ],
+       "latency_by_repeat": {
+        "1": 19.172,
+        "2": 19.378,
+        "3": 19.646,
+        "4": 19.13,
+        "5": 19.306
+       },
+       "llm_requests": {
+        "median": 428,
+        "min": 428,
+        "max": 432,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 176677,
+        "min": 176677,
+        "max": 177562,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 21580,
+        "min": 21275,
+        "max": 21697,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.1884,
+        "min": 0.1879,
+        "max": 0.189,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 12.07,
+        "min": 11.9,
+        "max": 12.13,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 267,
+        "min": 267,
+        "max": 273,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 115,
+        "min": 115,
+        "max": 115,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 460,
+        "min": 460,
+        "max": 460,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.14375,
+        "min": 0.14375,
+        "max": 0.14375,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.6081504702194357,
+        "min": 0.6081504702194357,
+        "max": 0.6081504702194357,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8434782608695652,
+        "min": 0.8434782608695652,
+        "max": 0.8434782608695652,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.47549019607843135,
+        "min": 0.47549019607843135,
+        "max": 0.47549019607843135,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.84375,
+        "min": 0.84375,
+        "max": 0.84375,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.5876411478296902,
+        "min": 0.5799653873562048,
+        "max": 0.6024046001045478,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      }
+     }
+    }
+   }
+  },
+  "traces": {
+   "trace-on": {
+    "queries": 36,
+    "complete": 36,
+    "counters": {},
+    "stages": {
+     "stage1:k1": {
+      "out_per_in": {
+       "median": 8.96,
+       "min": 8.96,
+       "max": 8.96,
+       "n": 24
+      },
+      "tasks": {
+       "median": 100.0,
+       "min": 100,
+       "max": 100,
+       "n": 24
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "wait_s_p95": {
+       "median": 0.04380866350001611,
+       "min": 0.042830971000057616,
+       "max": 0.04605808200000183,
+       "n": 24
+      },
+      "exec_s_p50": {
+       "median": 0.8724846180000156,
+       "min": 0.826485071999997,
+       "max": 1.1997736880000076,
+       "n": 24
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "prompt_tokens": {
+       "median": 16394.0,
+       "min": 16394,
+       "max": 16394,
+       "n": 24
+      }
+     },
+     "stage2:k1": {
+      "out_per_in": {
+       "median": 0.012276785714285714,
+       "min": 0.0078125,
+       "max": 0.012276785714285714,
+       "n": 18
+      },
+      "tasks": {
+       "median": 896.0,
+       "min": 896,
+       "max": 1152,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.2017940989999829,
+       "min": 0.12870731099997101,
+       "max": 0.9050642800000048,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 4.900508010999999,
+       "min": 4.731424755999996,
+       "max": 6.967737744000033,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 206972.0,
+       "min": 204392,
+       "max": 265179,
+       "n": 18
+      }
+     },
+     "stage1:k4": {
+      "out_per_in": {
+       "median": 11.52,
+       "min": 11.52,
+       "max": 11.52,
+       "n": 12
+      },
+      "partial_blocks": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "tasks": {
+       "median": 25.0,
+       "min": 25,
+       "max": 25,
+       "n": 12
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "wait_s_p95": {
+       "median": 0.029713849500012657,
+       "min": 0.029264799999964453,
+       "max": 0.031175913000026867,
+       "n": 12
+      },
+      "exec_s_p50": {
+       "median": 0.8581487785000093,
+       "min": 0.7945405289999883,
+       "max": 0.9439243840000131,
+       "n": 12
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "prompt_tokens": {
+       "median": 5469.0,
+       "min": 5469,
+       "max": 5469,
+       "n": 12
+      }
+     },
+     "stage2:k4": {
+      "out_per_in": {
+       "median": 0.41183035714285715,
+       "min": 0.3993055555555556,
+       "max": 0.41183035714285715,
+       "n": 18
+      },
+      "partial_blocks": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "tasks": {
+       "median": 224.0,
+       "min": 224,
+       "max": 288,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.1134206345000166,
+       "min": 0.1111453180000126,
+       "max": 0.45798724600001606,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 5.586247508999975,
+       "min": 5.359776435000015,
+       "max": 6.733119660999989,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 91856.0,
+       "min": 91856,
+       "max": 118128,
+       "n": 18
+      }
+     },
+     "stage3:k1": {
+      "out_per_in": {
+       "median": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 6
+      },
+      "tasks": {
+       "median": 369.0,
+       "min": 369,
+       "max": 369,
+       "n": 6
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "retries": {
+       "median": 41.5,
+       "min": 34,
+       "max": 59,
+       "n": 6
+      },
+      "wait_s_p95": {
+       "median": 0.007263307000002328,
+       "min": 0.006839297999988503,
+       "max": 0.007755879999990611,
+       "n": 6
+      },
+      "exec_s_p50": {
+       "median": 4.739362676500036,
+       "min": 4.6566336539999895,
+       "max": 4.893981776000032,
+       "n": 6
+      },
+      "truncated_calls": {
+       "median": 41.5,
+       "min": 34,
+       "max": 59,
+       "n": 6
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "prompt_tokens": {
+       "median": 89016.5,
+       "min": 87363,
+       "max": 92627,
+       "n": 6
+      }
+     },
+     "stage3:k4": {
+      "out_per_in": {
+       "median": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 18
+      },
+      "partial_blocks": {
+       "median": 1.0,
+       "min": 0,
+       "max": 1,
+       "n": 18
+      },
+      "tasks": {
+       "median": 93.0,
+       "min": 2,
+       "max": 116,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.012579305000002705,
+       "min": 0.005506280999952651,
+       "max": 0.012986076000004232,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 7.433404797000009,
+       "min": 4.479335161999984,
+       "max": 9.474913195,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 1,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 4,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 42780.0,
+       "min": 1057,
+       "max": 53965,
+       "n": 18
+      }
+     }
+    },
+    "plan_s": {
+     "median": 0.13262123349998944,
+     "min": 0.10017300800001294,
+     "max": 0.15846766399999979,
+     "n": 36
+    },
+    "by_arm": {
+     "kalypso_per_tuple": {
+      "latency_s_trace": {
+       "median": 11.37595283600001,
+       "min": 11.30703934799999,
+       "max": 11.520452755999997,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 8.96,
+        "min": 8.96,
+        "max": 8.96,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.012276785714285714,
+        "min": 0.012276785714285714,
+        "max": 0.012276785714285714,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:4,1,1": {
+      "latency_s_trace": {
+       "median": 15.295988163000061,
+       "min": 15.166042984,
+       "max": 15.364437076999991,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 11.52,
+        "min": 11.52,
+        "max": 11.52,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.0078125,
+        "min": 0.0078125,
+        "max": 0.008680555555555556,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,4,1": {
+      "latency_s_trace": {
+       "median": 14.442021702000034,
+       "min": 14.255234016999907,
+       "max": 14.82585194699999,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 8.96,
+        "min": 8.96,
+        "max": 8.96,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.41183035714285715,
+        "min": 0.41183035714285715,
+        "max": 0.41183035714285715,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,1,4": {
+      "latency_s_trace": {
+       "median": 13.520838941000022,
+       "min": 13.409619354000029,
+       "max": 14.162219863000018,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 8.96,
+        "min": 8.96,
+        "max": 8.96,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.012276785714285714,
+        "min": 0.008928571428571428,
+        "max": 0.012276785714285714,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,4,4": {
+      "latency_s_trace": {
+       "median": 15.854139900000064,
+       "min": 15.656558995000012,
+       "max": 17.169100973000013,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 8.96,
+        "min": 8.96,
+        "max": 8.96,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.41183035714285715,
+        "min": 0.41183035714285715,
+        "max": 0.41183035714285715,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:4,4,4": {
+      "latency_s_trace": {
+       "median": 19.274433033000037,
+       "min": 19.099040213999956,
+       "max": 19.615306280000027,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 11.52,
+        "min": 11.52,
+        "max": 11.52,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.3993055555555556,
+        "min": 0.3993055555555556,
+        "max": 0.3993055555555556,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     }
+    },
+    "attribution": "by order (counts match)"
+   }
+  },
+  "vllm_metrics": {
+   "vllm-metrics-on": {
+    "samples": 1066,
+    "kv_cache_pct": {
+     "median": 0.9271855086990743,
+     "min": 0.0,
+     "max": 12.132168683324984,
+     "n": 1066
+    },
+    "waiting": {
+     "median": 101.5,
+     "min": 0.0,
+     "max": 1060.0,
+     "n": 1066
+    },
+    "preemptions_total": 0.0
+   }
+  }
+ },
+ {
+  "id": "E5-3stage-fjm-s80",
+  "status": {
+   "id": "E5-3stage-fjm-s80",
+   "git_sha": "4d03f808d3596492b53560bc91172f3ac93e6d95",
+   "git_dirty": false,
+   "started": "2026-12-01T21:16:44+0000",
+   "parts": {
+    "r3pipe_fjm_s80:on": "done"
+   },
+   "finished": "2026-12-01T21:33:05+0000"
+  },
+  "env": {
+   "vllm": "0.29.0",
+   "torch": "2.13.0+cu130",
+   "transformers": "5.16.1",
+   "tokenizers": "0.23.2",
+   "numpy": "2.2.6",
+   "httpx": "0.28.1",
+   "huggingface-hub": null,
+   "torch_cuda": "13.0",
+   "cudnn": 92000,
+   "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+   "nvidia_smi": "NVIDIA L40S, 46068 MiB, 620.70.06",
+   "nvidia_smi_processes": "",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "server": {
+    "max_num_seqs": 256,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 32768,
+    "prefix_caching": true,
+    "dtype": "auto (model config: bfloat16)",
+    "gpu": "L40S"
+   },
+   "seeds": {
+    "VLLMExecutor.DEFAULT_SAMPLING.seed": 42,
+    "workload SELECTIVITY_SEED": 0,
+    "temperature": 0.0
+   },
+   "kv_cache_log": "(EngineCore pid=49) INFO 12-01 21:17:41 [core.py:123] Initializing a V1 LLM engine (v0.29.0) with config: model='Qwen/Qwen2.5-7B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-7B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-7B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_compute_ple_ngram_ids', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')\n(EngineCore pid=49) INFO 12-01 21:17:57 [utils.py:306] Using LBNHC KV cache layout.\n(EngineCore pid=49) INFO 12-01 21:18:20 [gpu_worker.py:625] Available KV cache memory: 23.87 GiB\n(EngineCore pid=49) INFO 12-01 21:18:20 [gpu_worker.py:640] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9109 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9291. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.\n(EngineCore pid=49) INFO 12-01 21:18:20 [kv_cache_utils.py:2032] GPU KV cache size: 446,960 tokens, Maximum concurrency for 32,768 tokens per request: 13.64x\n(EngineCore pid=49) INFO 12-01 21:18:25 [gpu_worker.py:860] Free memory on device (44.01/44.44 GiB) on startup. Desired GPU memory utilization is (0.92, 40.89 GiB). Actual usage is 15.57 GiB for consumed memory (weights + non-torch), 1.44 GiB for peak activation, and 0.24 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=25216137278` (23.48 GiB) to fit into requested memory, or `--kv-cache-memory=28572036608` (26.61 GiB) to fully utilize gpu memory. Current kv cache memory in use is 23.87 GiB.\n(EngineCore pid=49) INFO 12-01 21:18:30 [core.py:361] init engine (profile, create kv cache, warmup model) took 32.85 s (compilation: 15.82 s)"
+  },
+  "plan": {
+   "id": "E5-3stage-fjm-s80",
+   "parts": [
+    {
+     "name": "r3pipe_fjm_s80",
+     "workload": "r3pipe_fjm_s80",
+     "n": 0,
+     "arms": [
+      "kalypso_per_tuple",
+      "kalypso_pipe:4,1,1",
+      "kalypso_pipe:1,4,1",
+      "kalypso_pipe:1,1,4",
+      "kalypso_pipe:1,4,4",
+      "kalypso_pipe:4,4,4"
+     ]
+    }
+   ]
+  },
+  "parts": {
+   "r3pipe_fjm_s80": {
+    "on": {
+     "meta": {
+      "workload": "r3pipe_fjm_s80",
+      "rows": 100,
+      "right_rows": 32,
+      "kind": "map",
+      "arms": [
+       "kalypso_per_tuple",
+       "kalypso_pipe:4,1,1",
+       "kalypso_pipe:1,4,1",
+       "kalypso_pipe:1,1,4",
+       "kalypso_pipe:1,4,4",
+       "kalypso_pipe:4,4,4"
+      ],
+      "warmup": 1,
+      "repeats": 5,
+      "git_sha": null,
+      "git_dirty": false
+     },
+     "arms": {
+      "kalypso_per_tuple": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 19.672,
+        "min": 19.648,
+        "max": 19.776,
+        "n": 5
+       },
+       "latency_ci95": [
+        19.648,
+        19.776
+       ],
+       "latency_by_repeat": {
+        "1": 19.648,
+        "2": 19.776,
+        "3": 19.658,
+        "4": 19.687,
+        "5": 19.672
+       },
+       "llm_requests": {
+        "median": 1721,
+        "min": 1721,
+        "max": 1721,
+        "n": 5
+       },
+       "fallback_calls": null,
+       "prompt_tokens": {
+        "median": 384390,
+        "min": 384390,
+        "max": 384390,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 4126,
+        "min": 4120,
+        "max": 4143,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.4072,
+        "min": 0.4072,
+        "max": 0.4072,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 0.92,
+        "min": 0.91,
+        "max": 0.96,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 1308,
+        "min": 1302,
+        "max": 1311,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 21,
+        "min": 20,
+        "max": 28,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 21,
+        "min": 21,
+        "max": 21,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0065625,
+        "min": 0.0065625,
+        "max": 0.0065625,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.03198781416603199,
+        "min": 0.03198781416603199,
+        "max": 0.03198781416603199,
+        "n": 5
+       },
+       "precision": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.016253869969040248,
+        "min": 0.016253869969040248,
+        "max": 0.016253869969040248,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.6028125,
+        "min": 0.6028125,
+        "max": 0.6028125,
+        "n": 5
+       }
+      },
+      "kalypso_pipe:4,1,1": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 22.798,
+        "min": 22.644,
+        "max": 22.885,
+        "n": 5
+       },
+       "latency_ci95": [
+        22.644,
+        22.885
+       ],
+       "latency_by_repeat": {
+        "1": 22.798,
+        "2": 22.885,
+        "3": 22.749,
+        "4": 22.812,
+        "5": 22.644
+       },
+       "llm_requests": {
+        "median": 1900,
+        "min": 1900,
+        "max": 1902,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 430171,
+        "min": 430171,
+        "max": 430661,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 4699,
+        "min": 4692,
+        "max": 4754,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.3997,
+        "min": 0.3997,
+        "max": 0.4,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 1.11,
+        "min": 1.11,
+        "max": 1.11,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 1385,
+        "min": 1382,
+        "max": 1389,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 25,
+        "min": 25,
+        "max": 25,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 19,
+        "min": 19,
+        "max": 21,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0059375,
+        "min": 0.0059375,
+        "max": 0.0065625,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.028985507246376812,
+        "min": 0.028985507246376812,
+        "max": 0.03198781416603199,
+        "n": 5
+       },
+       "precision": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.014705882352941176,
+        "min": 0.014705882352941176,
+        "max": 0.016253869969040248,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.6021875,
+        "min": 0.6021875,
+        "max": 0.6028125,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.8641258956437646,
+        "min": 0.8618299850864112,
+        "max": 0.8687511040452218,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,4,1": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 23.266,
+        "min": 22.729,
+        "max": 26.939,
+        "n": 5
+       },
+       "latency_ci95": [
+        22.729,
+        26.939
+       ],
+       "latency_by_repeat": {
+        "1": 23.266,
+        "2": 23.189,
+        "3": 23.465,
+        "4": 26.939,
+        "5": 22.729
+       },
+       "llm_requests": {
+        "median": 1273,
+        "min": 1271,
+        "max": 1284,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 345205,
+        "min": 344585,
+        "max": 346662,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 25409,
+        "min": 25196,
+        "max": 26041,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.3376,
+        "min": 0.3357,
+        "max": 0.3413,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 8.63,
+        "min": 8.59,
+        "max": 8.66,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 506,
+        "min": 487,
+        "max": 513,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 251,
+        "min": 250,
+        "max": 254,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 92,
+        "min": 87,
+        "max": 104,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 683,
+        "min": 679,
+        "max": 684,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.2134375,
+        "min": 0.2121875,
+        "max": 0.21375,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.555668016194332,
+        "min": 0.5537525354969574,
+        "max": 0.5566801619433198,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8038067349926794,
+        "min": 0.8026315789473685,
+        "max": 0.8041237113402062,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.42492260061919507,
+        "min": 0.42260061919504643,
+        "max": 0.42569659442724456,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.725625,
+        "min": 0.725,
+        "max": 0.72625,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.8444941115791283,
+        "min": 0.7307992130368611,
+        "max": 0.8655022218311409,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,1,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 21.735,
+        "min": 20.626,
+        "max": 22.898,
+        "n": 5
+       },
+       "latency_ci95": [
+        20.626,
+        22.898
+       ],
+       "latency_by_repeat": {
+        "1": 21.159,
+        "2": 22.898,
+        "3": 21.735,
+        "4": 21.83,
+        "5": 20.626
+       },
+       "llm_requests": {
+        "median": 1706,
+        "min": 1706,
+        "max": 1706,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 382359,
+        "min": 382359,
+        "max": 382359,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 4182,
+        "min": 4062,
+        "max": 4233,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.4016,
+        "min": 0.4016,
+        "max": 0.4016,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 0.97,
+        "min": 0.97,
+        "max": 0.97,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 927,
+        "min": 926,
+        "max": 931,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 36,
+        "min": 36,
+        "max": 36,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 21,
+        "min": 21,
+        "max": 21,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.0065625,
+        "min": 0.0065625,
+        "max": 0.0065625,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.03198781416603199,
+        "min": 0.03198781416603199,
+        "max": 0.03198781416603199,
+        "n": 5
+       },
+       "precision": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.016253869969040248,
+        "min": 0.016253869969040248,
+        "max": 0.016253869969040248,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.6028125,
+        "min": 0.6028125,
+        "max": 0.6028125,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.9044398435702784,
+        "min": 0.8636562145165517,
+        "max": 0.9537476970813535,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:1,4,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 24.461,
+        "min": 23.393,
+        "max": 25.629,
+        "n": 5
+       },
+       "latency_ci95": [
+        23.393,
+        25.629
+       ],
+       "latency_by_repeat": {
+        "1": 25.629,
+        "2": 23.393,
+        "3": 23.7,
+        "4": 24.461,
+        "5": 24.93
+       },
+       "llm_requests": {
+        "median": 672,
+        "min": 671,
+        "max": 678,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 256348,
+        "min": 256083,
+        "max": 257659,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 30848,
+        "min": 30689,
+        "max": 31384,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.1954,
+        "min": 0.1949,
+        "max": 0.1972,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 17.54,
+        "min": 17.47,
+        "max": 17.69,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 363,
+        "min": 362,
+        "max": 369,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 172,
+        "min": 171,
+        "max": 172,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 685,
+        "min": 683,
+        "max": 686,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.2140625,
+        "min": 0.2134375,
+        "max": 0.214375,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.556398583712696,
+        "min": 0.5559493670886076,
+        "max": 0.557128412537917,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8032069970845481,
+        "min": 0.8029197080291971,
+        "max": 0.804093567251462,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.42569659442724456,
+        "min": 0.42492260061919507,
+        "max": 0.4264705882352941,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.7259375,
+        "min": 0.7259375,
+        "max": 0.72625,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.8048321818404809,
+        "min": 0.7666315501970424,
+        "max": 0.8453810969093318,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      },
+      "kalypso_pipe:4,4,4": {
+       "repeats": 5,
+       "errors": 0,
+       "latency_s": {
+        "median": 26.756,
+        "min": 26.391,
+        "max": 27.633,
+        "n": 5
+       },
+       "latency_ci95": [
+        26.391,
+        27.633
+       ],
+       "latency_by_repeat": {
+        "1": 26.522,
+        "2": 26.756,
+        "3": 27.249,
+        "4": 27.633,
+        "5": 26.391
+       },
+       "llm_requests": {
+        "median": 683,
+        "min": 683,
+        "max": 685,
+        "n": 5
+       },
+       "fallback_calls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "prompt_tokens": {
+        "median": 280163,
+        "min": 280163,
+        "max": 280596,
+        "n": 5
+       },
+       "generation_tokens": {
+        "median": 35421,
+        "min": 35061,
+        "max": 35881,
+        "n": 5
+       },
+       "prefix_cache_hit_rate": {
+        "median": 0.1889,
+        "min": 0.1886,
+        "max": 0.1892,
+        "n": 5
+       },
+       "peak_kv_cache_pct": {
+        "median": 19.8,
+        "min": 19.63,
+        "max": 20.17,
+        "n": 5
+       },
+       "peak_waiting": {
+        "median": 437,
+        "min": 436,
+        "max": 438,
+        "n": 5
+       },
+       "peak_running": {
+        "median": 194,
+        "min": 194,
+        "max": 194,
+        "n": 5
+       },
+       "preemptions": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "truncated": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+       },
+       "rows_out": {
+        "median": 775,
+        "min": 775,
+        "max": 775,
+        "n": 5
+       },
+       "achieved_selectivity": {
+        "median": 0.2421875,
+        "min": 0.2421875,
+        "max": 0.2421875,
+        "n": 5
+       },
+       "f1": {
+        "median": 0.6134494436381228,
+        "min": 0.6115142718916304,
+        "max": 0.6134494436381228,
+        "n": 5
+       },
+       "precision": {
+        "median": 0.8180645161290323,
+        "min": 0.8154838709677419,
+        "max": 0.8180645161290323,
+        "n": 5
+       },
+       "recall": {
+        "median": 0.4907120743034056,
+        "min": 0.4891640866873065,
+        "max": 0.4907120743034056,
+        "n": 5
+       },
+       "accuracy": {
+        "median": 0.7503125,
+        "min": 0.7490625,
+        "max": 0.7503125,
+        "n": 5
+       },
+       "speedup_vs_baseline": {
+        "median": 0.7391239348183585,
+        "min": 0.7124452647197193,
+        "max": 0.7454056307074383,
+        "n": 5
+       },
+       "all_repeats_faster": false,
+       "all_repeats_slower": true
+      }
+     }
+    }
+   }
+  },
+  "traces": {
+   "trace-on": {
+    "queries": 36,
+    "complete": 36,
+    "counters": {
+     "kv_admit_rejected": 706,
+     "kv_admit_rejected:stage2": 551,
+     "kv_admit_rejected:stage3": 155
+    },
+    "stages": {
+     "stage1:k1": {
+      "out_per_in": {
+       "median": 16.0,
+       "min": 16.0,
+       "max": 16.0,
+       "n": 24
+      },
+      "tasks": {
+       "median": 100.0,
+       "min": 100,
+       "max": 100,
+       "n": 24
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "wait_s_p95": {
+       "median": 0.04504642450004326,
+       "min": 0.043242061999990256,
+       "max": 0.057392515000060484,
+       "n": 24
+      },
+      "exec_s_p50": {
+       "median": 0.9773202425000136,
+       "min": 0.9313494049999917,
+       "max": 1.4083767999999992,
+       "n": 24
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 24
+      },
+      "prompt_tokens": {
+       "median": 16300.0,
+       "min": 16300,
+       "max": 16300,
+       "n": 24
+      }
+     },
+     "stage2:k1": {
+      "out_per_in": {
+       "median": 0.013125,
+       "min": 0.010237068965517241,
+       "max": 0.013125,
+       "n": 18
+      },
+      "tasks": {
+       "median": 1600.0,
+       "min": 1600,
+       "max": 1856,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 5.140452840000023,
+       "min": 1.9005290139999715,
+       "max": 5.866775249,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 9.179105050500027,
+       "min": 8.585196205999978,
+       "max": 10.416409348000002,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 368090.0,
+       "min": 363180,
+       "max": 425286,
+       "n": 18
+      }
+     },
+     "stage1:k4": {
+      "out_per_in": {
+       "median": 18.56,
+       "min": 18.56,
+       "max": 18.56,
+       "n": 12
+      },
+      "partial_blocks": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "tasks": {
+       "median": 25.0,
+       "min": 25,
+       "max": 25,
+       "n": 12
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "wait_s_p95": {
+       "median": 0.030101844999990135,
+       "min": 0.02934547699999257,
+       "max": 0.031011210000087885,
+       "n": 12
+      },
+      "exec_s_p50": {
+       "median": 1.1046845584999971,
+       "min": 0.9368452539999907,
+       "max": 1.2557320820000086,
+       "n": 12
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 12
+      },
+      "prompt_tokens": {
+       "median": 5375.0,
+       "min": 5375,
+       "max": 5375,
+       "n": 12
+      }
+     },
+     "stage2:k4": {
+      "out_per_in": {
+       "median": 0.426875,
+       "min": 0.4175646551724138,
+       "max": 0.42875,
+       "n": 18
+      },
+      "partial_blocks": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "tasks": {
+       "median": 400.0,
+       "min": 400,
+       "max": 464,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.279472780500015,
+       "min": 0.17496738599993478,
+       "max": 0.42196880099999134,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 7.954288619999986,
+       "min": 7.849346400999991,
+       "max": 9.228512576999975,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 162248.0,
+       "min": 162248,
+       "max": 187272,
+       "n": 18
+      }
+     },
+     "stage3:k1": {
+      "out_per_in": {
+       "median": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 6
+      },
+      "tasks": {
+       "median": 683.5,
+       "min": 679,
+       "max": 685,
+       "n": 6
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "retries": {
+       "median": 91.0,
+       "min": 87,
+       "max": 104,
+       "n": 6
+      },
+      "wait_s_p95": {
+       "median": 1.782149710999974,
+       "min": 1.634744668000053,
+       "max": 2.0946071900000334,
+       "n": 6
+      },
+      "exec_s_p50": {
+       "median": 9.025308567000025,
+       "min": 8.852478442000006,
+       "max": 9.122842144999993,
+       "n": 6
+      },
+      "truncated_calls": {
+       "median": 91.0,
+       "min": 87,
+       "max": 104,
+       "n": 6
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 6
+      },
+      "prompt_tokens": {
+       "median": 166624.0,
+       "min": 166037,
+       "max": 168114,
+       "n": 6
+      }
+     },
+     "stage3:k4": {
+      "out_per_in": {
+       "median": 1.0,
+       "min": 1.0,
+       "max": 1.0,
+       "n": 18
+      },
+      "partial_blocks": {
+       "median": 1.0,
+       "min": 0,
+       "max": 1,
+       "n": 18
+      },
+      "tasks": {
+       "median": 171.5,
+       "min": 6,
+       "max": 194,
+       "n": 18
+      },
+      "forced_launches": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "retries": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "wait_s_p95": {
+       "median": 0.01686277299998551,
+       "min": 0.012673437999978887,
+       "max": 1.1499294500000588,
+       "n": 18
+      },
+      "exec_s_p50": {
+       "median": 12.256128582500025,
+       "min": 5.596736058000033,
+       "max": 14.11006096999995,
+       "n": 18
+      },
+      "truncated_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 1,
+       "n": 18
+      },
+      "block_fallback_calls": {
+       "median": 0.0,
+       "min": 0,
+       "max": 7,
+       "n": 18
+      },
+      "block_undecided_rows": {
+       "median": 0.0,
+       "min": 0,
+       "max": 0,
+       "n": 18
+      },
+      "prompt_tokens": {
+       "median": 77704.0,
+       "min": 2879,
+       "max": 89070,
+       "n": 18
+      }
+     }
+    },
+    "plan_s": {
+     "median": 0.1336369100000212,
+     "min": 0.10035934200004704,
+     "max": 0.1608895010000424,
+     "n": 36
+    },
+    "by_arm": {
+     "kalypso_per_tuple": {
+      "latency_s_trace": {
+       "median": 19.667807874999994,
+       "min": 19.643395804000022,
+       "max": 19.77149346699997,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 16.0,
+        "min": 16.0,
+        "max": 16.0,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.013125,
+        "min": 0.013125,
+        "max": 0.013125,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:4,1,1": {
+      "latency_s_trace": {
+       "median": 22.793592289999992,
+       "min": 22.640612553000096,
+       "max": 22.880798465999987,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 18.56,
+        "min": 18.56,
+        "max": 18.56,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.010237068965517241,
+        "min": 0.010237068965517241,
+        "max": 0.011314655172413793,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,4,1": {
+      "latency_s_trace": {
+       "median": 23.217577294000023,
+       "min": 22.684623287000022,
+       "max": 26.89370243299993,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 16.0,
+        "min": 16.0,
+        "max": 16.0,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.426875,
+        "min": 0.424375,
+        "max": 0.4275,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,1,4": {
+      "latency_s_trace": {
+       "median": 21.730265153999994,
+       "min": 20.62161183799992,
+       "max": 22.89341016000003,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 16.0,
+        "min": 16.0,
+        "max": 16.0,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.013125,
+        "min": 0.013125,
+        "max": 0.013125,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:1,4,4": {
+      "latency_s_trace": {
+       "median": 24.415610304999973,
+       "min": 23.346571218999998,
+       "max": 25.582104122000032,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 16.0,
+        "min": 16.0,
+        "max": 16.0,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.428125,
+        "min": 0.426875,
+        "max": 0.42875,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     },
+     "kalypso_pipe:4,4,4": {
+      "latency_s_trace": {
+       "median": 26.705736699,
+       "min": 26.34120851700004,
+       "max": 27.581116602000066,
+       "n": 5
+      },
+      "stage_out_per_in": {
+       "stage1": {
+        "median": 18.56,
+        "min": 18.56,
+        "max": 18.56,
+        "n": 5
+       },
+       "stage2": {
+        "median": 0.4175646551724138,
+        "min": 0.4175646551724138,
+        "max": 0.4175646551724138,
+        "n": 5
+       },
+       "stage3": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+       }
+      }
+     }
+    },
+    "attribution": "by order (counts match)"
+   }
+  },
+  "vllm_metrics": {
+   "vllm-metrics-on": {
+    "samples": 1629,
+    "kv_cache_pct": {
+     "median": 0.773251235054051,
+     "min": 0.0,
+     "max": 19.964917305076245,
+     "n": 1629
+    },
+    "waiting": {
+     "median": 252.0,
+     "min": 0.0,
+     "max": 1387.0,
+     "n": 1629
+    },
+    "preemptions_total": 0.0
+   }
+  }
  }
 ]
