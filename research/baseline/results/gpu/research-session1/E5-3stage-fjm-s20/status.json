@@ -1,0 +1,10 @@
+{
+  "id": "E5-3stage-fjm-s20",
+  "git_sha": "4d03f808d3596492b53560bc91172f3ac93e6d95",
+  "git_dirty": false,
+  "started": "2026-12-01T21:16:43+0000",
+  "parts": {
+    "r3pipe_fjm_s20:on": "done"
+  },
+  "finished": "2026-12-01T21:24:33+0000"
+}
