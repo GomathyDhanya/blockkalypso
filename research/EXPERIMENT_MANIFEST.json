@@ -379,6 +379,66 @@
       ]
      }
     ]
+   },
+   {
+    "id": "E4-3stage-s20",
+    "parts": [
+     {
+      "name": "r3pipe_s20",
+      "workload": "r3pipe_s20",
+      "n": 0,
+      "arms": [
+       "kalypso_per_tuple",
+       "kalypso_pipe:4,1,1",
+       "kalypso_pipe:1,4,1",
+       "kalypso_pipe:1,1,4",
+       "kalypso_pipe:1,4,4",
+       "kalypso_pipe:4,4,4"
+      ]
+     }
+    ],
+    "status": "planned",
+    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run."
+   },
+   {
+    "id": "E4-3stage-s50",
+    "parts": [
+     {
+      "name": "r3pipe_s50",
+      "workload": "r3pipe_s50",
+      "n": 0,
+      "arms": [
+       "kalypso_per_tuple",
+       "kalypso_pipe:4,1,1",
+       "kalypso_pipe:1,4,1",
+       "kalypso_pipe:1,1,4",
+       "kalypso_pipe:1,4,4",
+       "kalypso_pipe:4,4,4"
+      ]
+     }
+    ],
+    "status": "planned",
+    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run."
+   },
+   {
+    "id": "E4-3stage-s80",
+    "parts": [
+     {
+      "name": "r3pipe_s80",
+      "workload": "r3pipe_s80",
+      "n": 0,
+      "arms": [
+       "kalypso_per_tuple",
+       "kalypso_pipe:4,1,1",
+       "kalypso_pipe:1,4,1",
+       "kalypso_pipe:1,1,4",
+       "kalypso_pipe:1,4,4",
+       "kalypso_pipe:4,4,4"
+      ]
+     }
+    ],
+    "status": "planned",
+    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run."
    }
   ],
   "container_minutes_l40s": 120.8,

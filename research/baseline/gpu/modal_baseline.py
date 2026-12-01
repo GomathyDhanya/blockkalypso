@@ -123,6 +123,14 @@ EXPERIMENTS = [
     {"id": "E3-load-v2", "load_levels": [0, 32, 128], "load_protocol": "v2", "parts": [
         {"name": "rpipe_s50", "workload": "rpipe_s50", "n": 0,
          "arms": [BASELINE, *pipe((1, 4), (4, 4))]}]},
+    # E4 (added 2026-12-01): 3-stage pipelines, filter -> join -> filter, on
+    # the E1 data and settings (100 left x 32 right), at 20/50/80% left
+    # selectivity. Arms fixed before the run: per-tuple, each stage blocked
+    # alone at 4, the two join-side stages blocked, and every stage blocked.
+    *[{"id": f"E4-3stage-s{s}", "parts": [
+        {"name": f"r3pipe_s{s}", "workload": f"r3pipe_s{s}", "n": 0,
+         "arms": [BASELINE, *pipe((4, 1, 1), (1, 4, 1), (1, 1, 4), (1, 4, 4), (4, 4, 4))]},
+    ]} for s in ("20", "50", "80")],
     # E0: telemetry overhead: same arms with KALYPSO_TRACE off, then on.
     {"id": "E0-overhead", "overhead": True, "parts": [
         {"name": "rsel50", "workload": "rsel50", "n": 0,
