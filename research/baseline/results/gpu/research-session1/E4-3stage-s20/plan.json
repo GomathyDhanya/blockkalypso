@@ -1,0 +1,18 @@
+{
+  "id": "E4-3stage-s20",
+  "parts": [
+    {
+      "name": "r3pipe_s20",
+      "workload": "r3pipe_s20",
+      "n": 0,
+      "arms": [
+        "kalypso_per_tuple",
+        "kalypso_pipe:4,1,1",
+        "kalypso_pipe:1,4,1",
+        "kalypso_pipe:1,1,4",
+        "kalypso_pipe:1,4,4",
+        "kalypso_pipe:4,4,4"
+      ]
+    }
+  ]
+}
