@@ -182,11 +182,14 @@ def kalypso_ops(workload: Workload, block: tuple[int, ...] | None = None) -> lis
 
 def parse_query_response(workload: Workload, body: dict) -> ArmOutput:
     outputs, selected = {}, set()
+    # Rows are (left, right) pairs once any stage is a join, also when a later
+    # stage (a filter or a map) is the query's last operator.
+    pairs = workload.kind == JOIN or any(s["op"] == JOIN for s in workload.stages or ())
     for result in body.get("results", []):
         values = [o.get("value") for o in result.get("outputs", [])]
         value = "" if not values else str(values[-1])
         idx = int(result["idx"])
-        if workload.kind == JOIN:
+        if pairs:
             if result.get("right_idx") is None:
                 raise ArmError("join result has no right_idx; restart the server on "
                                "code that reports it (api_server.py)")

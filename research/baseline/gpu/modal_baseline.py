@@ -131,6 +131,12 @@ EXPERIMENTS = [
         {"name": f"r3pipe_s{s}", "workload": f"r3pipe_s{s}", "n": 0,
          "arms": [BASELINE, *pipe((4, 1, 1), (1, 4, 1), (1, 1, 4), (1, 4, 4), (4, 4, 4))]},
     ]} for s in ("20", "50", "80")],
+    # E5 (added 2026-12-01): 3-stage filter -> join -> map, E4's shape with the
+    # last filter swapped for the existing map prompt; same data and arms as E4.
+    *[{"id": f"E5-3stage-fjm-s{s}", "parts": [
+        {"name": f"r3pipe_fjm_s{s}", "workload": f"r3pipe_fjm_s{s}", "n": 0,
+         "arms": [BASELINE, *pipe((4, 1, 1), (1, 4, 1), (1, 1, 4), (1, 4, 4), (4, 4, 4))]},
+    ]} for s in ("20", "50", "80")],
     # E0: telemetry overhead: same arms with KALYPSO_TRACE off, then on.
     {"id": "E0-overhead", "overhead": True, "parts": [
         {"name": "rsel50", "workload": "rsel50", "n": 0,

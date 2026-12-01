@@ -69,7 +69,7 @@ def _key(item):
 
 def universe(meta: dict) -> list:
     """Every item an arm decides on: row idxs, or (left, right) pairs."""
-    if meta.get("kind") == "join":
+    if meta.get("kind") == "join" or any(s.get("op") == "join" for s in meta.get("stages") or ()):
         return [(l, r) for l in range(meta["rows"]) for r in range(meta["right_rows"])]
     return list(range(meta["rows"]))
 

@@ -26,6 +26,11 @@ Added later (3-stage pipelines on the same data and model):
   ``MOVIE_BOTH_POSITIVE_INSTRUCTION``). Gold output: left positive x right
   positive. With a perfect model the last filter passes every pair it gets,
   so it acts as a check stage that removes upstream errors.
+- ``r3pipe_fjm_s20``, ``r3pipe_fjm_s50``, ``r3pipe_fjm_s80``: filter -> join ->
+  map. The same filter and join as ``r3pipe_s*`` (same data and prompts); the
+  last stage is the existing map prompt (``MOVIE_REASON_INSTRUCTION``) run on
+  every pair the join keeps. Gold pairs reaching the output are the same as
+  ``r3pipe_s*``'s (left positive x right positive); the map text has no labels.
 
 Target selectivity is a label share; achieved selectivity (rows the LLM
 actually passes) is measured per arm and reported separately.
@@ -61,6 +66,26 @@ def load_r3pipe(name: str, n: int | None = None) -> W.Workload:
     )
 
 
+RESEARCH_PIPELINES3_FJM = {f"r3pipe_fjm_s{s}": f"r3pipe_s{s}" for s in ("20", "50", "80")}
+
+
+def load_pipe_filter_join_map(name: str, n: int | None = None) -> W.Workload:
+    """Filter -> join -> map: ``r3pipe_s*`` with its last filter swapped for a map."""
+    three = load_r3pipe(RESEARCH_PIPELINES3_FJM[name], n)
+    n_left = W.PIPELINE_LEFT_ROWS if n is None else n
+    base = W.load_pipe_filter_join(f"rpipe_s{name[-2:]}", n_left)
+    return W.Workload(
+        name=name, kind=W.MAP, data_path=base.data_path, right_path=base.right_path,
+        instruction=W.MOVIE_REASON_INSTRUCTION,
+        rows=base.rows, right_rows=base.right_rows,
+        positives=three.positives,
+        stages=({"op": W.FILTER, "instruction": W.MOVIE_POSITIVE_INSTRUCTION},
+                {"op": W.JOIN, "instruction": W.MOVIE_SAME_INSTRUCTION},
+                {"op": W.MAP, "instruction": W.MOVIE_REASON_INSTRUCTION}),
+        stage_selectivity=three.stage_selectivity[:2] + (1.0,),
+    )
+
+
 def register() -> list[str]:
     W.SELECTIVITIES.update(RESEARCH_SELECTIVITIES)
     W.PIPE_FILTER_JOIN.update(RESEARCH_PIPELINES)
@@ -70,7 +95,10 @@ def register() -> list[str]:
         W.WORKLOADS[name] = (lambda n=None, name=name: W.load_pipe_filter_join(name, n))
     for name in RESEARCH_PIPELINES3:
         W.WORKLOADS[name] = (lambda n=None, name=name: load_r3pipe(name, n))
-    return sorted([*RESEARCH_SELECTIVITIES, *RESEARCH_PIPELINES, *RESEARCH_PIPELINES3])
+    for name in RESEARCH_PIPELINES3_FJM:
+        W.WORKLOADS[name] = (lambda n=None, name=name: load_pipe_filter_join_map(name, n))
+    return sorted([*RESEARCH_SELECTIVITIES, *RESEARCH_PIPELINES, *RESEARCH_PIPELINES3,
+                   *RESEARCH_PIPELINES3_FJM])
 
 
 NAMES = register()

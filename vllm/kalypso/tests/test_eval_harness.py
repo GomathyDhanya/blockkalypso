@@ -278,6 +278,25 @@ def test_query_ops_and_join_response_parsing():
         parse_query_response(join, {"results": [{"idx": 0, "outputs": []}]})
 
 
+def test_map_after_join_keeps_pair_keys():
+    """filter -> join -> map: map results are pairs, scored over every pair."""
+    from dataclasses import replace
+    join = load_join5x5()
+    fjm = replace(join, kind=workloads.MAP, positives=frozenset({(0, 2), (1, 1)}),
+                  stages=({"op": FILTER, "instruction": "f"}, {"op": JOIN, "instruction": "j"},
+                          {"op": workloads.MAP, "instruction": "m"}))
+    out = parse_query_response(fjm, {"results": [
+        {"idx": 0, "right_idx": 2, "outputs": [{"op": "m", "value": "a"}]},
+        {"idx": 0, "right_idx": 3, "outputs": [{"op": "m", "value": "b"}]}]})
+    assert out.selected == {(0, 2), (0, 3)} and out.outputs == {"0,2": "a", "0,3": "b"}
+    meta = _meta(kind="map", rows=2, right_rows=3, positives=[[0, 2], [1, 1]],
+                 stages=[{"op": "filter"}, {"op": "join"}, {"op": "map"}])
+    assert len(report.universe(meta)) == 6
+    q = report.quality(meta, {"selected": [[0, 2], [0, 1]]})
+    assert q["precision"] == 0.5 and q["recall"] == 0.5
+    assert report.universe(_meta()) == [0, 1]
+
+
 def test_direct_prompts_match_kalypso_operators(fake_kv_manager):
     """The direct arm must send exactly what Kalypso's per-tuple ops send."""
     filt = load_reviews()
