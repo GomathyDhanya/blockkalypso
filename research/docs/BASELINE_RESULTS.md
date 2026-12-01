@@ -12,7 +12,7 @@ Protocol: BASELINE_METHODOLOGY.md. Hypotheses: RESEARCH_HYPOTHESES.md.
 torch 2.13.0+cu130, driver 620.70.06, Python 3.12.3,
 Qwen/Qwen2.5-7B-Instruct revision `a09a35458c70`, bf16. 1 warm-up + 5
 repeats per arm, arms interleaved, prefix cache reset before every trial.
-**82.3 container-minutes of L40S for the first 10 experiments, plus 38.5 for the E3 rerun (120.8 in total)** (plus image build and model load
+**82.3 container-minutes of L40S for the first 10 experiments, plus 38.5 for the E3 rerun and 30.0 for the 3-stage runs (E4, 2026-12-01; 150.8 in total)** (plus image build and model load
 before each container's start time). Raw data:
 `research/baseline/results/gpu/research-session1/` (traces gzipped).
 
@@ -29,6 +29,7 @@ before each container's start time). Raw data:
 | KV memory is not the binding resource at this scale | peak KV ≤ 17.5% without load (≤ 22% with), **0 preemptions** in every experiment |
 | Queueing is | per-tuple join stage wait p95 rises 0.04 s → 3.2 s from 5% to 95% selectivity; vLLM waiting queue up to 1,896 |
 | Telemetry overhead: ~5% on per-tuple (400 calls), ~0% on block:8 | E0: 3.77 → 3.96 s; 2.14 → 2.14 s |
+| In 3-stage filter → join → filter, blocking the join and the last filter is again the best plan, but the per-tuple join barely works on this prompt | E4: pipe:1,4,4 0.92x / 1.10x / 1.15x at 20/50/80%, F1 0.46-0.51 vs per-tuple 0.03 (per-tuple join keeps 1-2% of pairs); §5a |
 | Background load slows every plan but does not change which plan is best | E3 rerun (v2): pipe:1,4 stays best at 0/32/128 streams; its speedup is 1.35x → 1.43x → 1.13x; first E3 run was invalid (§5) |
 
 ## 2. Cardinality: the block size changes the selectivity (H2)
@@ -135,6 +136,73 @@ level:
 - The rerun's L0 matches E1-s50 within 2% (per-tuple 10.03 vs 10.20 s;
   pipe:1,4 7.53 vs 7.45 s).
 
+## 5a. Three-stage pipelines (E4, added 2026-12-01)
+
+Added at the team's request so that the paper has 3-stage numbers on the
+same setup as everything above (Milestone 2's 3-stage runs used
+Qwen2.5-14B, arXiv data and different prompts, so they are not comparable).
+Launched from `ea6a4da` (clean tree), same image, model revision, server
+settings and protocol as E1 (1 warm-up + 5 repeats, cache reset per trial,
+tracing on); 30.0 L40S minutes.
+
+**Workload** (`r3pipe_s*`, research/baseline/workloads.py): E1's left rows
+(100 reviews, 20/50/80% truly positive) and right rows (32 Ant-Man reviews,
+17 positive). Filter "clearly positive" → join "same sentiment" → filter
+"both clearly positive". Gold output = left positive × right positive (357,
+816, 1,292 pairs). With a perfect model the last filter passes everything
+it gets, so it is a check stage that removes upstream errors. Prompts are
+the existing ones (E1 filter, the historical join → filter workloads).
+
+| arm (filter, join, filter) | 20% | 50% | 80% | F1 | pairs out |
+|---|---|---|---|---|---|
+| per-tuple | 5.62 s | 11.10 s | 20.15 s | 0.03 | 6 / 11 / 21 |
+| pipe:4,1,1 | 0.61x ✗ | 0.75x ✗ | 0.86x ✗ | 0.02-0.03 | 5 / 9 / 19 |
+| pipe:1,4,1 | 0.91x ✗ | 1.00x | 1.04x ✓ | 0.22-0.26 | 53 / 108 / 195 |
+| pipe:1,1,4 | 0.95x ✗ | 1.04x | 1.05x ✓ | 0.02-0.03 | 5 / 9 / 17 |
+| pipe:1,4,4 | 0.92x ✗ | **1.10x** | **1.15x ✓** | 0.46-0.51 | 141 / 264 / 478 |
+| pipe:4,4,4 | 0.67x ✗ | 0.86x ✗ | 0.99x ✗ | 0.55-0.60 | 200 / 328 / 548 |
+
+(speedup vs per-tuple, median of 5; ✓/✗ = faster/slower in all 5 paired
+repeats. Full tables: `gpu_analysis/summary.md`.)
+
+**Where the rows go** (trace, per stage out/in):
+
+- **Join, per-tuple: 0.7-1.4% of pairs pass.** The per-tuple join answers
+  FALSE to 410/416, 885/896 and 1,579/1,600 pairs. What it passes is almost
+  all correct (precision 0.83-1.00) but recall is 0.01-0.02. The blocked
+  join (k=4) passes 40-46%. This is not new to E4: the historical
+  `pipe_join_filter_*` runs (same "same sentiment" prompt, same model) had
+  per-tuple join recall 0.16 vs 0.43 for block:4. Three stages make it
+  worse because the filter in front feeds the join fewer, all-positive
+  left rows.
+- **Last filter, per-tuple: keeps 28-29% of its input vs 68-73% for k=4.**
+  After the same blocked join (369 pairs at 50%), the k=1 last filter keeps
+  108, the k=4 one 259-274, so the per-tuple filter drops at least 133
+  correct pairs there.
+- **First filter:** per-tuple passes 13/28/50 of 100 rows, k=4 passes
+  21/36/58 (the E1 under-passing of per-tuple again).
+
+**Reading it.**
+
+1. Same ordering as two stages: block the join (and here the stage after
+   it), not the first filter. pipe:1,4,4 is fastest at 50% and 80% and its
+   gain grows with selectivity; every plan that blocks the first filter is
+   slower.
+2. Latency is **not like for like** across arms: the plans return 5 to 548
+   pairs, so later stages do very different amounts of work. pipe:1,4,4 is
+   faster *while* doing ~20x more downstream work than per-tuple.
+3. The quality gap is large but has two causes that this run cannot
+   separate: blocking, and prompt format (per-tuple prompts ask for
+   TRUE/FALSE, block prompts for a per-item YES/NO list). A prompt-matched
+   control (block prompt with one row) is the open check. Per-tuple is a
+   poor quality reference on this workload.
+4. Resources: peak KV ≤ 7.1%, 0 preemptions. Kalypso's KV admission
+   rejected 265 join-stage launches at 80% (no forced launches; all 36 queries completed); peak
+   vLLM waiting queue 591 / 1,060 / 1,703 for per-tuple-heavy plans.
+5. s50 and s80 ran in separate containers whose runs overlapped by ~3.5 min;
+   each env.json shows one L40S with no other processes, so they did not
+   share a GPU. Compare arms within one selectivity, not across.
+
 ## 6. Telemetry overhead (H5)
 
 | arm | trace off | trace on | change |
@@ -174,5 +242,7 @@ See RESEARCH_HYPOTHESES.md H1 (supported): 4-stage exhaustive search takes
   historical data only; scoring E1/E2 against it is the first Session 2
   check).
 - Any GPU other than L40S, any model other than Qwen2.5-7B, more than 1,000
-  rows, or more than 2 semantic stages on the GPU.
+  rows, or more than 3 semantic stages on the GPU (3 stages: E4, one
+  pipeline shape only).
 - Quality effect of run-to-run block membership (H4) on the GPU.
+- Prompt-format vs blocking effect on quality (no prompt-matched control).

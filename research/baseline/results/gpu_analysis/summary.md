@@ -379,3 +379,93 @@ prefix-cache resets confirmed before 45 of 45 trials
 
 - vllm-metrics-on: 4226 samples, KV % max 17.7, waiting max 844, preemptions 0.0
 
+## E4-3stage-s20
+
+status: {'r3pipe_s20:on': 'done'} 
+
+### r3pipe_s20 (on)
+
+| arm | n | latency s | CI95 | speedup | LLM req | F1 | achieved sel | rows out | peak KV % | peak waiting | preempt |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| kalypso_per_tuple | 5 | 5.62 [5.33, 5.68] | [5.33, 5.68] | - | 522 | 0.03 | 0.002 | 6 | 1.0 | 335 | 0 |
+| kalypso_pipe:4,1,1 | 5 | 9.19 [8.86, 9.28] | [8.86, 9.28] | 0.61x ✗ | 702 | 0.02 | 0.002 | 5 | 1.1 | 600 | 0 |
+| kalypso_pipe:1,4,1 | 5 | 6.10 [6.02, 6.50] | [6.02, 6.50] | 0.91x ✗ | 394 | 0.22 | 0.017 | 53 | 7.1 | 85 | 0 |
+| kalypso_pipe:1,1,4 | 5 | 5.83 [5.79, 5.96] | [5.79, 5.96] | 0.95x ✗ | 518 | 0.02 | 0.002 | 5 | 1.0 | 349 | 0 |
+| kalypso_pipe:1,4,4 | 5 | 5.99 [5.80, 6.42] | [5.80, 6.42] | 0.92x ✗ | 252 | 0.46 | 0.044 | 141 | 7.1 | 83 | 0 |
+| kalypso_pipe:4,4,4 | 5 | 8.28 [8.15, 8.69] | [8.15, 8.69] | 0.67x ✗ | 264 | 0.60 | 0.062 | 200 | 7.0 | 147 | 0 |
+
+### Trace trace-on
+
+36 queries (36 complete); KV admission counters none; plan time median 0.1342 s; by order (counts match).
+
+| stage:k | out/in median [min,max] | partial blocks max | forced launches max | retries max | wait p95 s median | truncated max | block fallbacks max |
+|---|---|---|---|---|---|---|---|
+| stage1:k1 | 4.160 [4.160, 4.480] | - | 0 | 0 | 0.059 | 0 | 0 |
+| stage1:k4 | 6.720 [6.720, 6.720] | 0 | 0 | 0 | 0.036 | 0 | 0 |
+| stage2:k1 | 0.014 [0.007, 0.014] | - | 0 | 0 | 0.113 | 0 | 0 |
+| stage2:k4 | 0.457 [0.418, 0.460] | 0 | 0 | 0 | 0.061 | 0 | 0 |
+| stage3:k1 | 0.279 [0.272, 0.279] | - | 0 | 0 | 0.014 | 0 | 0 |
+| stage3:k4 | 0.725 [0.676, 1.000] | 1 | 0 | 0 | 0.009 | 0 | 1 |
+
+- vllm-metrics-on: 486 samples, KV % max 7.1, waiting max 591, preemptions 0.0
+
+## E4-3stage-s50
+
+status: {'r3pipe_s50:on': 'done'} 
+
+### r3pipe_s50 (on)
+
+| arm | n | latency s | CI95 | speedup | LLM req | F1 | achieved sel | rows out | peak KV % | peak waiting | preempt |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| kalypso_per_tuple | 5 | 11.10 [10.91, 11.42] | [10.91, 11.42] | - | 1007 | 0.03 | 0.003 | 11 | 0.9 | 769 | 0 |
+| kalypso_pipe:4,1,1 | 5 | 14.92 [14.58, 15.39] | [14.58, 15.39] | 0.75x ✗ | 1186 | 0.02 | 0.003 | 9 | 1.1 | 1036 | 0 |
+| kalypso_pipe:1,4,1 | 5 | 11.03 [10.88, 11.48] | [10.88, 11.48] | 1.00x | 693 | 0.23 | 0.034 | 108 | 6.6 | 204 | 0 |
+| kalypso_pipe:1,1,4 | 5 | 10.84 [10.60, 11.06] | [10.60, 11.06] | 1.04x | 999 | 0.02 | 0.003 | 9 | 0.9 | 758 | 0 |
+| kalypso_pipe:1,4,4 | 5 | 10.13 [10.07, 11.46] | [10.07, 11.46] | 1.10x | 417 | 0.46 | 0.083 | 264 | 6.6 | 195 | 0 |
+| kalypso_pipe:4,4,4 | 5 | 12.94 [12.89, 13.26] | [12.89, 13.26] | 0.86x ✗ | 428 | 0.55 | 0.102 | 328 | 6.5 | 267 | 0 |
+
+### Trace trace-on
+
+36 queries (36 complete); KV admission counters none; plan time median 0.1307 s; by order (counts match).
+
+| stage:k | out/in median [min,max] | partial blocks max | forced launches max | retries max | wait p95 s median | truncated max | block fallbacks max |
+|---|---|---|---|---|---|---|---|
+| stage1:k1 | 8.960 [8.960, 8.960] | - | 0 | 0 | 0.052 | 0 | 0 |
+| stage1:k4 | 11.520 [11.520, 11.520] | 0 | 0 | 0 | 0.036 | 0 | 0 |
+| stage2:k1 | 0.012 [0.008, 0.012] | - | 0 | 0 | 0.373 | 0 | 0 |
+| stage2:k4 | 0.412 [0.399, 0.412] | 0 | 0 | 0 | 0.129 | 0 | 0 |
+| stage3:k1 | 0.293 [0.293, 0.293] | - | 0 | 0 | 0.009 | 0 | 0 |
+| stage3:k4 | 0.716 [0.689, 1.000] | 1 | 0 | 0 | 0.007 | 0 | 1 |
+
+- vllm-metrics-on: 845 samples, KV % max 6.6, waiting max 1060, preemptions 0.0
+
+## E4-3stage-s80
+
+status: {'r3pipe_s80:on': 'done'} 
+
+### r3pipe_s80 (on)
+
+| arm | n | latency s | CI95 | speedup | LLM req | F1 | achieved sel | rows out | peak KV % | peak waiting | preempt |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| kalypso_per_tuple | 5 | 20.15 [19.89, 20.32] | [19.89, 20.32] | - | 1721 | 0.03 | 0.007 | 21 | 0.6 | 1474 | 0 |
+| kalypso_pipe:4,1,1 | 5 | 23.40 [23.05, 23.99] | [23.05, 23.99] | 0.86x ✗ | 1900 | 0.03 | 0.006 | 19 | 1.1 | 1700 | 0 |
+| kalypso_pipe:1,4,1 | 5 | 19.31 [18.89, 19.86] | [18.89, 19.86] | 1.04x ✓ | 1185 | 0.26 | 0.061 | 195 | 7.1 | 508 | 0 |
+| kalypso_pipe:1,1,4 | 5 | 19.12 [18.45, 19.49] | [18.45, 19.49] | 1.05x ✓ | 1706 | 0.03 | 0.005 | 17 | 1.0 | 927 | 0 |
+| kalypso_pipe:1,4,4 | 5 | 17.56 [17.23, 17.78] | [17.23, 17.78] | 1.15x ✓ | 671 | 0.51 | 0.149 | 478 | 7.1 | 375 | 0 |
+| kalypso_pipe:4,4,4 | 5 | 20.46 [19.97, 20.60] | [19.97, 20.60] | 0.99x ✗ | 683 | 0.55 | 0.171 | 548 | 7.0 | 437 | 0 |
+
+### Trace trace-on
+
+36 queries (36 complete); KV admission counters {'kv_admit_rejected': 265, 'kv_admit_rejected:stage2': 265}; plan time median 0.1297 s; by order (counts match).
+
+| stage:k | out/in median [min,max] | partial blocks max | forced launches max | retries max | wait p95 s median | truncated max | block fallbacks max |
+|---|---|---|---|---|---|---|---|
+| stage1:k1 | 16.000 [16.000, 16.000] | - | 0 | 0 | 0.052 | 0 | 0 |
+| stage1:k4 | 18.560 [18.560, 18.560] | 0 | 0 | 0 | 0.034 | 0 | 0 |
+| stage2:k1 | 0.013 [0.010, 0.013] | - | 0 | 0 | 1.904 | 0 | 0 |
+| stage2:k4 | 0.427 [0.418, 0.428] | 0 | 0 | 0 | 0.255 | 0 | 0 |
+| stage3:k1 | 0.284 [0.282, 0.285] | - | 0 | 0 | 0.009 | 0 | 0 |
+| stage3:k4 | 0.707 [0.679, 0.905] | 1 | 0 | 0 | 0.007 | 0 | 1 |
+
+- vllm-metrics-on: 1339 samples, KV % max 7.1, waiting max 1703, preemptions 0.0
+

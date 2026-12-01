@@ -51,6 +51,18 @@ artifact; anything not measured says so.
    warning); the rerun confirms every reset in the server log (45/45).
    [BASELINE_RESULTS.md §5]
 
+### Addendum (2026-12-01): 3-stage pipelines (E4)
+
+Filter → join → filter on the E1 data and settings, 20/50/80% selectivity,
+launched from `ea6a4da`, raw results in `085a1b9`
+(`research/baseline/results/gpu/research-session1/E4-3stage-s*`), write-up
+in BASELINE_RESULTS.md §5a. Blocking the join and the last filter
+(pipe:1,4,4) is the best plan at 50% and 80% (1.10x, 1.15x; 0.92x at 20%);
+blocking the first filter is always slower. The per-tuple join passes only
+1-2% of pairs (F1 0.03 for the whole pipeline vs 0.46-0.60 for blocked
+joins), so latency is not like for like across plans, and prompt format and
+blocking are not separated (no prompt-matched control).
+
 ## B. The three proposed criticisms
 
 | Criticism | Verdict | Evidence |
@@ -120,7 +132,7 @@ python -m research.baseline.analysis.gpu_results research/baseline/results/gpu/r
 | CPU telemetry overhead | `research/baseline/results/telemetry_overhead_cpu.json` |
 | Cost-model validation | `research/baseline/results/costmodel_validation/` |
 
-GPU budget used: 120.8 L40S container-minutes (10 containers, 82.3 min, plus the E3 rerun, 38.5 min).
+GPU budget used: 150.8 L40S container-minutes (10 containers, 82.3 min; the E3 rerun, 38.5 min; the 3-stage E4 runs added on 2026-12-01, 30.0 min).
 
 ## G. Remaining limitations
 

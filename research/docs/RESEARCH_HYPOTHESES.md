@@ -53,7 +53,7 @@ Cost-model validation (Step 5) gives the historical q-error.
 **Reject if** the measured-best k is the same at all five selectivities and
 the model's pick is within 5% of it everywhere.
 
-**Status after E1 (GPU): weakly supported.** pipe:1,4 is best at 20-95% (1.25-1.52x) but nothing beats per-tuple at 5% (0.97x), so the best configuration changes with selectivity. Stronger finding: k itself changes cardinality (block filters pass 25-40% more rows than per-tuple; pipe:4,1 is 0.63-0.84x because of the extra join work). See BASELINE_RESULTS.md §2. Earlier evidence: Evidence so far: held-out join pass q-error
+**Status after E1 (GPU): weakly supported.** pipe:1,4 is best at 20-95% (1.25-1.52x) but nothing beats per-tuple at 5% (0.97x), so the best configuration changes with selectivity. Stronger finding: k itself changes cardinality (block filters pass 25-40% more rows than per-tuple; pipe:4,1 is 0.63-0.84x because of the extra join work). See BASELINE_RESULTS.md §2. **E4 (3 stages, 2026-12-01)** points the same way: pipe:1,4,4 is 0.92x at 20% but 1.10x / 1.15x at 50% / 80%, and the stage-by-stage cardinality differs by up to 100x between per-tuple and blocked joins on the same input (§5a). Earlier evidence: Evidence so far: held-out join pass q-error
 median 1.83, max 15.2; held-out pipeline top-1 0%, regret up to 24%; and
 supplying the true cardinality does *not* reduce held-out pipeline error
 (20.3% → 20.2%), which points at the composition term rather than the

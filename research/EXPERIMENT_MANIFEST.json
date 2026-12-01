@@ -397,8 +397,12 @@
       ]
      }
     ],
-    "status": "planned",
-    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run."
+    "status": "executed",
+    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run.",
+    "launched_commit": "ea6a4da",
+    "results_commit": "085a1b9",
+    "modal_app": "ap-yOJeWMoprybnQvVhHeQjO0",
+    "l40s_minutes": 6.9
    },
    {
     "id": "E4-3stage-s50",
@@ -417,8 +421,12 @@
       ]
      }
     ],
-    "status": "planned",
-    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run."
+    "status": "executed",
+    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run.",
+    "launched_commit": "ea6a4da",
+    "results_commit": "085a1b9",
+    "modal_app": "ap-yOJeWMoprybnQvVhHeQjO0",
+    "l40s_minutes": 8.8
    },
    {
     "id": "E4-3stage-s80",
@@ -437,11 +445,15 @@
       ]
      }
     ],
-    "status": "planned",
-    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run."
+    "status": "executed",
+    "note": "Added 2026-12-01 at the team's request: 3-stage filter -> join -> filter on the E1 data and settings (research/baseline/workloads.py r3pipe_s*). Arms fixed before the run.",
+    "launched_commit": "ea6a4da",
+    "results_commit": "085a1b9",
+    "modal_app": "ap-yOJeWMoprybnQvVhHeQjO0",
+    "l40s_minutes": 14.3
    }
   ],
-  "container_minutes_l40s": 120.8,
+  "container_minutes_l40s": 150.8,
   "results": "research/baseline/results/gpu/research-session1/",
   "analysis_outputs": [
    "research/baseline/results/gpu_analysis/summary.md",

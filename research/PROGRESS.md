@@ -70,7 +70,7 @@ python -m research.baseline.analysis.gpu_results research/baseline/results/gpu/r
 
 ## Missing measurements
 
-- None outstanding for Session 1. E3 was rerun as E3-load-v2 (45/45 confirmed cache resets); the first E3 run is kept but invalid.
+- None outstanding for Session 1. 3-stage pipelines added on 2026-12-01 as E4 (BASELINE_RESULTS.md §5a); a prompt-matched control for the per-tuple vs block quality gap is not run. E3 was rerun as E3-load-v2 (45/45 confirmed cache resets); the first E3 run is kept but invalid.
 
 - Push state: origin has `9e9daf2` (2026-11-20 09:05 UTC); later commits pushed the same way.
 
@@ -83,4 +83,7 @@ python -m research.baseline.analysis.gpu_results research/baseline/results/gpu/r
 | `3d922dd` | Opt-in telemetry + tests |
 | `a54c663` | Optimizer profiler, scaling experiment, cost-model validation, research workloads, Modal runner |
 | `fbf9dbc` | Modal launcher spawns and returns |
+| `ea6a4da` | E4 3-stage workload and Modal experiment (2026-12-01) |
+| `085a1b9` | E4 raw GPU results |
+| (next) | E4 analysis and write-up |
 | (next) | Fix Modal import crash; executor simulation; trace summariser; full optimizer scaling |
